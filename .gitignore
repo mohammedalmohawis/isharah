@@ -1,0 +1,35 @@
+__pycache__/
+checkpoints/
+data/
+!src/data/
+!docs/data/
+!docs/source/data/
+# Root data/ stays traversable so its two small required files are included;
+# every other dataset file in it remains ignored.
+!/data/
+/data/*
+!/data/KARSL-502_Labels.json
+!/data/simplified_face_connections.json
+other-works/
+logs/
+outputs/
+.env
+.aider*
+.obsidian
+
+# Keep internal records and root-level work notes out of the source repository.
+/docs/private/
+/*.md
+!/README.md
+!/START-HERE-AR.md
+!/PERMISSIONS.md
+
+# Source-only repository: model binaries are not committed (Git LFS is not installed here).
+# A checkout needs the authorized local model bundle; see README "Model assets".
+/models/
+/landmarkers/
+
+.venv/
+.venv-research/
+.DS_Store
+*.zip

@@ -1,0 +1,65 @@
+[project]
+name = "isharah-private"
+version = "0.1.0"
+description = "Isharah private Arabic word-level sign recognition workspace."
+readme = "README.md"
+requires-python = "==3.12.*"
+# Runtime dependencies mirror requirements-runtime.txt exactly (the supported launcher path).
+dependencies = [
+    "fastapi>=0.128,<1",
+    "uvicorn[standard]>=0.40,<1",
+    "python-dotenv>=1.0,<2",
+    "certifi>=2024.2.2",
+    "numpy==1.26.4",
+    "onnxruntime==1.23.2",
+    "mediapipe==0.10.21",
+    "opencv-contrib-python==4.11.0.86",
+    # Intel macOS has no recent jaxlib wheels. Pin a compatible MediaPipe dependency.
+    "jax==0.4.35; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "jaxlib==0.4.35; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+
+[project.optional-dependencies]
+torch-cpu = ["torch==2.7.1", "torchvision==0.22.1"]
+torch-cuda = ["torch==2.7.1", "torchvision==0.22.1"]
+
+[tool.uv]
+conflicts = [[{ extra = "torch-cpu" }, { extra = "torch-cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "torch-cpu" },
+    { index = "pytorch-cu126", marker = "sys_platform != 'darwin'", extra = "torch-cuda" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "torch-cpu" },
+    { index = "pytorch-cu126", marker = "sys_platform != 'darwin'", extra = "torch-cuda" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+
+[dependency-groups]
+dev = [
+    # ONNX export and research tooling only; not needed to run the application.
+    "onnx==1.18.0",
+    "onnxscript==0.2.7",
+    "httpx>=0.28",
+    "tqdm>=4.67.1",
+    "pandas>=2.3.3",
+    "openpyxl>=3.1.5",
+    "scikit-learn>=1.8.0",
+    "seaborn>=0.13.2",
+    "plotly>=6.5.2",
+    "streamlit>=1.53.0",
+    "shapely>=2.1.2",
+]
+

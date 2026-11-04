@@ -1,0 +1,2151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" data-i18n-content="description" content="إشارة — تعرّف على لغة الإشارة العربية وحوّل الكلمات إلى نص وصوت بالعربية أو الإنجليزية.">
+    <title>إشارة | Isharah</title>
+    
+    <style>:root {
+    --ink: #193a32;
+    --green: #245a4b;
+    --green-light: #edf3ed;
+    --paper: #f8f7f2;
+    --white: #fff;
+    --line: #e2e6df;
+    --muted: #718079;
+    --gold: #bd9950;
+    --error: #a53b30;
+    font-family: Tahoma,"Arial",sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button, a, input, select, textarea, summary {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button, a, summary {
+    touch-action: manipulation;
+}
+
+button, summary {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .44;
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #bd9950;
+    outline-offset: 4px;
+}
+
+button {
+    transition: background .2s,transform .2s;
+}
+
+.app-shell {
+    max-width: 1360px;
+    margin: auto;
+    padding: 0 56px;
+}
+
+.topbar {
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.brand strong {
+    font-size: 28px;
+    font-weight: 700;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.brand-en {
+    font-family: Arial,sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+.brand small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.workspace {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 100%;
+}
+
+.private-badge {
+    font: 9px Arial,sans-serif;
+    letter-spacing: 1.5px;
+    border: 1px solid var(--line);
+    padding: 7px 9px;
+    border-radius: 6px;
+    margin-right: 9px;
+}
+
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 54px 0 34px;
+    gap: 28px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: .3px;
+    color: var(--muted);
+    margin: 0 0 13px;
+}
+
+h1 {
+    font-size: 48px;
+    line-height: 1.5;
+    font-weight: 500;
+    margin: 0 0 11px;
+    letter-spacing: -1px;
+}
+
+h1 em {
+    font-style: normal;
+    color: var(--green);
+    position: relative;
+}
+
+h1 em:after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: #e0c88d;
+    border-radius: 80%;
+}
+
+.lead {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0;
+}
+
+.edition {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 200px;
+    border-right: 1px solid var(--line);
+    padding-right: 25px;
+}
+
+.edition>span {
+    font: 52px Georgia,serif;
+    color: #b8c3b9;
+}
+
+.edition small {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1.8fr) minmax(270px,1fr);
+    gap: 22px;
+}
+
+.camera-panel, .prediction-panel, .session-panel, .text-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 23px;
+}
+
+.panel-heading h2 {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.8;
+}
+
+.pill {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.pill.error {
+    color: var(--error);
+    background: #fff0ed;
+}
+
+.camera-stage {
+    position: relative;
+    margin: 0 14px;
+    background: #edf1eb;
+    border-radius: 10px;
+    aspect-ratio: 4/3;
+    max-height: 385px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+video {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(-1);
+}
+
+.camera-placeholder {
+    position: relative;
+    text-align: center;
+    padding: 30px;
+    max-width: 330px;
+    z-index: 1;
+}
+
+.hand-symbol {
+    font-size: 40px;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 20px;
+    border-radius: 25px;
+    background: #e2e9df;
+    display: grid;
+    place-items: center;
+    color: var(--green);
+}
+
+.camera-placeholder h3 {
+    font-weight: 500;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.camera-placeholder p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    margin: 0 0 22px;
+}
+
+.camera-placeholder>span {
+    font-size: 10px;
+    color: #849087;
+}
+
+.live-indicator {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 10px;
+    background: #fffD;
+    padding: 8px 10px;
+    border-radius: 20px;
+    z-index: 2;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.live-indicator i {
+    width: 6px;
+    height: 6px;
+    background: #c25645;
+    border-radius: 50%;
+}
+
+.frame-corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    opacity: .45;
+    pointer-events: none;
+}
+
+.corner-one {
+    top: 22px;
+    left: 22px;
+    border-top: 1px solid #628575;
+    border-left: 1px solid #628575;
+}
+
+.corner-two {
+    bottom: 22px;
+    right: 22px;
+    border-bottom: 1px solid #628575;
+    border-right: 1px solid #628575;
+}
+
+.camera-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 18px 22px 12px;
+}
+
+.button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+.primary {
+    background: var(--green);
+    color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+    background: #194639;
+}
+
+.secondary {
+    background: #f1f4ef;
+    color: var(--green);
+    border: 1px solid #e6ebe3;
+}
+
+.secondary:hover:not(:disabled) {
+    background: #e7ede3;
+}
+
+.control-hint {
+    font-size: 10px;
+    color: var(--muted);
+    margin-right: auto;
+}
+
+.system-message {
+    font-size: 10px;
+    line-height: 1.8;
+    padding: 0 23px 18px;
+    min-height: 36px;
+    color: var(--muted);
+}
+
+.system-message.error {
+    color: var(--error);
+}
+
+.recognition-panel {
+    display: grid;
+    grid-template-rows: auto minmax(150px,1fr);
+    gap: 19px;
+}
+
+.mini-tag {
+    font: 8px Arial,sans-serif;
+    letter-spacing: 1.7px;
+    color: var(--muted);
+}
+
+.prediction-body {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    align-items: center;
+    justify-content: center;
+    min-height: 144px;
+    padding: 10px 20px;
+}
+
+.prediction-body>span:first-child {
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.prediction-body>span:last-child {
+    font: 12px Arial,sans-serif;
+    color: var(--muted);
+}
+
+.confidence-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin: 0 24px 12px;
+}
+
+.confidence-label strong {
+    font: 11px Arial,sans-serif;
+}
+
+.confidence-track {
+    height: 4px;
+    border-radius: 4px;
+    margin: 0 24px;
+    background: var(--green-light);
+    overflow: hidden;
+}
+
+.confidence-track>div {
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    transition: width .3s;
+}
+
+.fine-print {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.9;
+    margin: 13px 24px 19px;
+}
+
+.counter {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.session-panel {
+    min-height: 170px;
+}
+
+.history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 23px 15px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.history-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0e9;
+    font-size: 12px;
+}
+
+.history-list .empty-state {
+    font-size: 11px;
+    line-height: 1.9;
+    color: var(--muted);
+    border: 0;
+    padding: 24px 0;
+}
+
+.history-list time {
+    font: 10px Arial,sans-serif;
+    color: var(--muted);
+}
+
+.text-panel {
+    margin-top: 22px;
+    padding-bottom: 4px;
+}
+
+.text-panel .panel-heading {
+    padding-bottom: 5px;
+}
+
+.text-panel .eyebrow {
+    font-size: 9px;
+    margin: 0 0 4px;
+}
+
+.toggle {
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.toggle input {
+    accent-color: var(--green);
+    width: 15px;
+    height: 15px;
+}
+
+textarea {
+    width: calc(100% - 46px);
+    resize: vertical;
+    display: block;
+    margin: 12px 23px;
+    border: 1px solid #e9ede6;
+    background: #fafbf8;
+    border-radius: 9px;
+    min-height: 96px;
+    padding: 16px;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+textarea::placeholder {
+    font-size: 12px;
+    color: #929b93;
+}
+
+textarea:focus {
+    outline: 2px solid #91ad96;
+    outline-offset: 1px;
+}
+
+.text-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 1px 23px 4px;
+}
+
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.text-button {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 12px;
+}
+
+.voice-label {
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.voice-label select {
+    padding: 8px 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 10px;
+    max-width: 180px;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+    margin: 28px 0 24px;
+}
+
+.guide-grid article {
+    padding: 5px 10px;
+}
+
+.guide-grid article>span {
+    font: 12px Georgia,serif;
+    color: var(--gold);
+}
+
+.guide-grid h3 {
+    font-weight: 500;
+    font-size: 12px;
+    margin: 9px 0;
+}
+
+.guide-grid p {
+    font-size: 10px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin: 0;
+}
+
+.vocabulary {
+    border-top: 1px solid var(--line);
+    padding: 20px 0 27px;
+}
+
+.vocabulary summary {
+    font-size: 11px;
+}
+
+.vocabulary summary>span {
+    color: var(--muted);
+    font-size: 10px;
+    margin-right: 6px;
+}
+
+.vocabulary input {
+    width: 100%;
+    padding: 13px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 12px;
+    color: var(--ink);
+}
+
+.vocabulary-list {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 10px;
+    max-height: 320px;
+    overflow: auto;
+}
+
+.word-card {
+    padding: 13px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding: 26px 0 32px;
+}
+
+.footer-brand {
+    font-size: 16px;
+}
+
+.footer-brand span {
+    font: 9px Arial,sans-serif;
+    letter-spacing: 2px;
+    margin-right: 8px;
+}
+
+footer p {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+footer>span {
+    font: 8px Arial,sans-serif;
+    letter-spacing: 1.7px;
+    color: var(--muted);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
+
+[hidden] {
+    display: none!important;
+}
+
+@media(min-width:1250px) {
+    .camera-stage {
+        aspect-ratio: 16/10;
+    }
+}
+
+@media(max-width:1000px) {
+    .app-shell {
+        padding: 0 30px;
+    }
+    .edition {
+        display: none;
+    }
+    .intro {
+        padding-top: 35px;
+    }
+    .workspace-grid {
+        grid-template-columns: minmax(0,1.5fr) minmax(250px,1fr);
+    }
+    .control-hint {
+        display: none;
+    }
+    .text-controls {
+        flex-wrap: wrap;
+    }
+    .vocabulary-list {
+        grid-template-columns: repeat(4,1fr);
+    }
+}
+
+@media(max-width:720px) {
+    .app-shell {
+        padding: 0 18px;
+    }
+    .topbar {
+        min-height: 92px;
+    }
+    .brand strong {
+        font-size: 24px;
+    }
+    .brand-en {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+    .workspace {
+        font-size: 9px;
+    }
+    .private-badge {
+        display: none;
+    }
+    .brand small {
+        font-size: 9px;
+    }
+    h1 {
+        font-size: 36px;
+    }
+    .intro {
+        padding: 32px 0 25px;
+    }
+    .lead {
+        font-size: 11px;
+    }
+    .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .camera-stage {
+        aspect-ratio: 4/3;
+    }
+    .recognition-panel {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 12px;
+    }
+    .prediction-panel .panel-heading, .session-panel .panel-heading {
+        padding: 16px;
+    }
+    .mini-tag {
+        display: none;
+    }
+    .prediction-body {
+        min-height: 100px;
+        padding: 5px 10px;
+    }
+    .prediction-body>span:first-child {
+        font-size: 20px;
+    }
+    .prediction-body>span:last-child {
+        font-size: 10px;
+    }
+    .prediction-panel .fine-print {
+        font-size: 8px;
+        margin: 11px 16px 15px;
+    }
+    .confidence-label, .confidence-track {
+        margin-right: 16px;
+        margin-left: 16px;
+    }
+    .history-list {
+        padding: 0 16px 15px;
+        max-height: 190px;
+    }
+    .text-panel .panel-heading {
+        padding: 18px 16px 5px;
+    }
+    .toggle {
+        font-size: 9px;
+    }
+    .text-panel textarea {
+        margin: 12px 16px;
+        width: calc(100% - 32px);
+    }
+    .text-controls {
+        padding: 0 16px 4px;
+        gap: 15px;
+    }
+    .button {
+        padding: 10px 12px;
+        font-size: 10px;
+        gap: 10px;
+    }
+    .button-group {
+        gap: 6px;
+    }
+    .voice-label {
+        width: 100%;
+    }
+    .voice-label select {
+        max-width: none;
+        flex: 1;
+    }
+    .guide-grid {
+        gap: 13px;
+        margin: 25px 0;
+    }
+    .guide-grid article {
+        padding: 0;
+    }
+    .guide-grid h3 {
+        font-size: 11px;
+    }
+    .guide-grid p {
+        font-size: 9px;
+    }
+    .vocabulary-list {
+        grid-template-columns: repeat(2,1fr);
+    }
+    footer {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 20px;
+    }
+    footer p {
+        width: 100%;
+        order: 3;
+        margin-top: 6px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none!important;
+        scroll-behavior: auto!important;
+    }
+}
+
+/* Language controls and layouts in both reading directions. */
+.header-tools {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.language-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.language-control select {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 9px 12px;
+    min-height: 38px;
+    font-size: 11px;
+}
+
+.language-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 17px;
+    margin-bottom: 20px;
+    background: #eef2e9;
+    border: 1px solid #e0e7db;
+    border-radius: 9px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.language-note strong {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.language-note>span {
+    color: var(--muted);
+}
+
+.translation-note {
+    font-size: 10px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin: 0 23px 17px;
+}
+
+.word-card {
+    overflow-wrap: anywhere;
+}
+
+.prediction-body {
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.private-badge {
+    margin-right: 0;
+    margin-inline-start: 9px;
+}
+
+.edition {
+    border-right: 0;
+    border-inline-start: 1px solid var(--line);
+    padding-right: 0;
+    padding-inline-start: 25px;
+}
+
+.control-hint {
+    margin-right: 0;
+    margin-inline-start: auto;
+}
+
+.live-indicator {
+    right: auto;
+    inset-inline-start: 16px;
+}
+
+html[lang=en] {
+    font-family: Arial,Tahoma,sans-serif;
+}
+
+html[lang=en] .brand-en {
+    font-family: Tahoma,Arial,sans-serif;
+    letter-spacing: 0;
+}
+
+html[lang=en] h1 {
+    line-height: 1.3;
+    max-width: 650px;
+}
+
+html[lang=en] .lead {
+    font-size: 14px;
+}
+
+html[lang=en] .panel-heading h2 {
+    font-size: 14px;
+}
+
+html[lang=en] .button {
+    font-size: 12px;
+}
+
+html[lang=en] .prediction-body>span:last-child {
+    font-family: Tahoma,Arial,sans-serif;
+}
+
+html[lang=en] .brand strong {
+    font-size: 26px;
+}
+
+html[lang=en] .footer-brand span:first-child {
+    font-size: 16px;
+    letter-spacing: 0;
+    margin: 0;
+}
+
+.footer-brand span {
+    margin-right: 0;
+    margin-inline-start: 8px;
+}
+
+@media(max-width:1050px) {
+    .header-tools {
+        gap: 15px;
+    }
+    .workspace .private-badge {
+        display: none;
+    }
+    .language-note {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+    .edition {
+        min-width: 180px;
+    }
+}
+
+@media(max-width:720px) {
+    .topbar {
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 19px 0;
+        gap: 16px;
+    }
+    .header-tools {
+        flex: 1;
+        justify-content: flex-end;
+    }
+    .workspace {
+        display: none;
+    }
+    .language-control {
+        font-size: 9px;
+        gap: 7px;
+    }
+    .language-control select {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+    .topbar .language-control>span {
+        display: none;
+    }
+    .language-note {
+        font-size: 9px;
+        padding: 11px 13px;
+    }
+    .language-note strong {
+        white-space: normal;
+    }
+    .translation-note {
+        margin-inline: 16px;
+        font-size: 9px;
+    }
+    html[lang=en] h1 {
+        font-size: 36px;
+    }
+    html[lang=en] .button {
+        font-size: 10px;
+    }
+    html[lang=en] .panel-heading h2 {
+        font-size: 12px;
+    }
+    html[lang=en] .prediction-body>span:first-child {
+        font-size: 18px;
+    }
+    .text-controls .button-group {
+        flex-wrap: wrap;
+    }
+}
+
+.footer-brand>[data-i18n=brand] {
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: 0;
+    margin: 0;
+}
+
+@media(max-width:720px) {
+    .session-panel .panel-heading {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .counter {
+        white-space: nowrap;
+    }
+}
+</style>
+    <script>window.ISHARAH_PREVIEW_DATA = {"words": [{"ar": "0", "en": "0"}, {"ar": "1", "en": "1"}, {"ar": "2", "en": "2"}, {"ar": "3", "en": "3"}, {"ar": "4", "en": "4"}, {"ar": "5", "en": "5"}, {"ar": "6", "en": "6"}, {"ar": "7", "en": "7"}, {"ar": "8", "en": "8"}, {"ar": "9", "en": "9"}, {"ar": "10", "en": "10"}, {"ar": "20", "en": "20"}, {"ar": "30", "en": "30"}, {"ar": "40", "en": "40"}, {"ar": "50", "en": "50"}, {"ar": "60", "en": "60"}, {"ar": "70", "en": "70"}, {"ar": "80", "en": "80"}, {"ar": "90", "en": "90"}, {"ar": "100", "en": "100"}, {"ar": "200", "en": "200"}, {"ar": "300", "en": "300"}, {"ar": "400", "en": "400"}, {"ar": "500", "en": "500"}, {"ar": "600", "en": "600"}, {"ar": "700", "en": "700"}, {"ar": "800", "en": "800"}, {"ar": "900", "en": "900"}, {"ar": "1000", "en": "1000"}, {"ar": "1000000", "en": "1000000"}, {"ar": "10000000", "en": "10000000"}, {"ar": "ا", "en": "alif"}, {"ar": "ب", "en": "baa"}, {"ar": "ت", "en": "ta"}, {"ar": "ث", "en": "tha"}, {"ar": "ج", "en": "Jiim"}, {"ar": "ح", "en": "Haa"}, {"ar": "خ", "en": "kha"}, {"ar": "د", "en": "daal"}, {"ar": "ذ", "en": "thal"}, {"ar": "ر", "en": "raa"}, {"ar": "ز", "en": "zay"}, {"ar": "س", "en": "siin"}, {"ar": "ش", "en": "shiin"}, {"ar": "ص", "en": "Saad"}, {"ar": "ض", "en": "Daad"}, {"ar": "ط", "en": "Taa"}, {"ar": "ظ", "en": "Zaa"}, {"ar": "ع", "en": "Ayn"}, {"ar": "غ", "en": "ghayn"}, {"ar": "ف", "en": "faa"}, {"ar": "ق", "en": "qaaf"}, {"ar": "ك", "en": "kaaf"}, {"ar": "ل", "en": "laam"}, {"ar": "م", "en": "miim"}, {"ar": "ن", "en": "noon"}, {"ar": "ه", "en": "haa"}, {"ar": "و", "en": "waaw"}, {"ar": "ي", "en": "yaa"}, {"ar": "ة", "en": "taa marbuuTa"}, {"ar": "أ", "en": "alif with hamza above"}, {"ar": "ؤ", "en": "Waaw with hamza"}, {"ar": "ئ", "en": "Alif maqsoura with hamza"}, {"ar": "ئـ", "en": "hamza on line"}, {"ar": "ء", "en": "hamza"}, {"ar": "إ", "en": "alif with hamza below"}, {"ar": "آ", "en": "ALif with maad"}, {"ar": "ى", "en": "Alif maqsoura"}, {"ar": "لا", "en": "laam Alif"}, {"ar": "ال", "en": "Al"}, {"ar": "هيكل عظمي", "en": "Skeleton"}, {"ar": "جمجة", "en": "skull"}, {"ar": "عمود فقري", "en": "Backbone"}, {"ar": "قفص صدري", "en": "Chest"}, {"ar": "جهاز تنفسي", "en": "Respiratory device"}, {"ar": "قصبة هوائية", "en": "Trachea"}, {"ar": "رئتان", "en": "lungs"}, {"ar": "شهيق - زفير", "en": "Ins and Outs"}, {"ar": "جهاز هضمي", "en": "digestive system"}, {"ar": "وجه", "en": "Face"}, {"ar": "بلعوم", "en": "pharynx"}, {"ar": "كبد", "en": "liver"}, {"ar": "البنكرياس", "en": "pancreas"}, {"ar": "الأمعاء الدقيقة", "en": "Small intestine"}, {"ar": "الأمعاء الغليظة", "en": "Large intestine"}, {"ar": "الزائدة الدودية", "en": "Appendix"}, {"ar": "جهاز عصبي", "en": "nervous system"}, {"ar": "قلب", "en": "heart"}, {"ar": "حواس خمس", "en": "five senses"}, {"ar": "عضلة", "en": "muscle"}, {"ar": "أنسجة", "en": "tissue"}, {"ar": "مستشفى", "en": "hospital"}, {"ar": "إسعافات أولية", "en": "first aid"}, {"ar": "جرح نازف", "en": "wound"}, {"ar": "حروق", "en": "burning"}, {"ar": "مخدر/ بنج", "en": "anesthetist"}, {"ar": "عملية جراحية", "en": "surgery"}, {"ar": "شاش / ضمادة", "en": "gauze"}, {"ar": "شريط لاصق / بلاستر", "en": "adhesive tape"}, {"ar": "صيدلية", "en": "pharmacy"}, {"ar": "تحليل دم", "en": "blood analysis"}, {"ar": "فحص سريري", "en": "physical examination"}, {"ar": "فحص النظر", "en": "sight examination"}, {"ar": "ميزان حرارة", "en": "thermometer"}, {"ar": "سماعة أذن", "en": "stethoscope"}, {"ar": "جهاز قياس الضغط", "en": "sphygmometroscope"}, {"ar": "نبض القلب", "en": "pulse"}, {"ar": "تحليل طبي", "en": "analysis"}, {"ar": "معمل التحاليل / مختبر", "en": "analysis laboratory"}, {"ar": "صورة اشعة", "en": "ray photo"}, {"ar": "التهاب", "en": "inflammation"}, {"ar": "تورم", "en": "swelling"}, {"ar": "زكام", "en": "cold"}, {"ar": "عدوى", "en": "infection"}, {"ar": "صداع", "en": "headache"}, {"ar": "ألم", "en": "pain"}, {"ar": "حمى", "en": "fever"}, {"ar": "إسهال", "en": "diarrhea"}, {"ar": "إمساك", "en": "constipation"}, {"ar": "مغص", "en": "colic"}, {"ar": "مرض السكر / سكري", "en": "diabetes"}, {"ar": "أزمة قلبية", "en": "heart attack"}, {"ar": "سرطان", "en": "cancer"}, {"ar": "مرض فقدان المناعة / الإيدز", "en": "Aids"}, {"ar": "تساقط الشعر", "en": "Loss of hair"}, {"ar": "سكتة قلبية", "en": "Heart failure"}, {"ar": "شلل نصفي", "en": "hemiplegia"}, {"ar": "شلل دماغي", "en": "Cerebral paralysis"}, {"ar": "ضغط الدم", "en": "blood pressure"}, {"ar": "حساسية", "en": "allergy"}, {"ar": "حكة / هرش", "en": "itch"}, {"ar": "دواء", "en": "medicine"}, {"ar": "دورة شهرية", "en": "monthly circulation"}, {"ar": "مريض / مرض", "en": "sick"}, {"ar": "كبسولة", "en": "capsule"}, {"ar": "دواء شراب", "en": "liquid medicine"}, {"ar": "مرهم", "en": "ointment"}, {"ar": "قطارة", "en": "dropper"}, {"ar": "أخذ إبرة", "en": "acupuncture"}, {"ar": "تلقيح", "en": "pollination"}, {"ar": "تطعيم", "en": "inoculation"}, {"ar": "أشعة ليزر", "en": "laser ray"}, {"ar": "مخدرات", "en": "drug's"}, {"ar": "إدمان", "en": "addiction"}, {"ar": "توحد / أوتيزم", "en": "oneness"}, {"ar": "منغولي", "en": "mongoloid"}, {"ar": "بكتريا", "en": "bacterium"}, {"ar": "جرثومة", "en": "microbe"}, {"ar": "فيروس", "en": "virus"}, {"ar": "إنتشار", "en": "spread"}, {"ar": "إعاقة", "en": "hindrance"}, {"ar": "إعاقة ذهنية", "en": "mentality hindrance"}, {"ar": "اعاقة جسدية", "en": "physical disability"}, {"ar": "اعاقة بصرية", "en": "visual impairment"}, {"ar": "إعاقة سمعية", "en": "hearing hindrance"}, {"ar": "وباء", "en": "epidemic"}, {"ar": "مناعة", "en": "immunity"}, {"ar": "عصب", "en": "nerve"}, {"ar": "معافى", "en": "healthy"}, {"ar": "يأكل", "en": "eat"}, {"ar": "يشرب", "en": "drink"}, {"ar": "ينام", "en": "sleep"}, {"ar": "يستيقظ", "en": "wake up"}, {"ar": "يسمع", "en": "hear"}, {"ar": "يسكت", "en": "silence"}, {"ar": "يشم", "en": "inhale"}, {"ar": "يصعد", "en": "rise"}, {"ar": "ينزل", "en": "descend"}, {"ar": "يفتح", "en": "open"}, {"ar": "يقفل ( يغلق )", "en": "close"}, {"ar": "يبني", "en": "build"}, {"ar": "يكسر", "en": "break"}, {"ar": "يمشي", "en": "walk"}, {"ar": "يحب", "en": "love"}, {"ar": "يكره", "en": "hate"}, {"ar": "يشوي", "en": "grill"}, {"ar": "يحرث", "en": "plow"}, {"ar": "يزرع", "en": "plant"}, {"ar": "يسقي", "en": "irrigate"}, {"ar": "يحصد", "en": "harvest"}, {"ar": "يفكر", "en": "think"}, {"ar": "يساعد", "en": "help"}, {"ar": "يدخن", "en": "smoke"}, {"ar": "يدعم", "en": "support"}, {"ar": "يختار", "en": "choose"}, {"ar": "ينادي", "en": "call"}, {"ar": "يتنامى", "en": "grow"}, {"ar": "يصبغ", "en": "dye"}, {"ar": "يقف", "en": "stand"}, {"ar": "يستحم", "en": "bathe"}, {"ar": "يدخل", "en": "enter"}, {"ar": "أسرة", "en": "family"}, {"ar": "جدة", "en": "grandmother"}, {"ar": "جد", "en": "grandfather"}, {"ar": "أب", "en": "father"}, {"ar": "أم", "en": "mother"}, {"ar": "أخت", "en": "sister"}, {"ar": "أخ", "en": "brother"}, {"ar": "بنت", "en": "girl"}, {"ar": "رضيع", "en": "baby"}, {"ar": "توأم", "en": "twin"}, {"ar": "رجل", "en": "man"}, {"ar": "شاب", "en": "young man"}, {"ar": "شابة", "en": "young woman"}, {"ar": "حفيد", "en": "grandchild"}, {"ar": "زواج", "en": "wedding"}, {"ar": "حمل", "en": "pregnant"}, {"ar": "ولادة", "en": "childbirth"}, {"ar": "عم", "en": "uncle"}, {"ar": "عمة", "en": "aunt"}, {"ar": "خال", "en": "maternal uncle"}, {"ar": "خالة", "en": "maternal aunt"}, {"ar": "ابن الأخ", "en": "nephew"}, {"ar": "ابن الأخت", "en": "nephew"}, {"ar": "ابن العم", "en": "cousin"}, {"ar": "ابن", "en": "son"}, {"ar": "ابنة", "en": "daughter"}, {"ar": "ناس", "en": "people"}, {"ar": "طلاق", "en": "divorce"}, {"ar": "خطوبة", "en": "engagement"}, {"ar": "حفلة", "en": "party"}, {"ar": "وفاة", "en": "death"}, {"ar": "طفل", "en": "child"}, {"ar": "جميل", "en": "beautiful"}, {"ar": "قبيح", "en": "ugly"}, {"ar": "طويل", "en": "long"}, {"ar": "قصير", "en": "short"}, {"ar": "نحيف", "en": "thin"}, {"ar": "سمين", "en": "fat"}, {"ar": "غني", "en": "rich"}, {"ar": "فقير", "en": "poor"}, {"ar": "محبط", "en": "offended"}, {"ar": "مشمئز", "en": "disgusted"}, {"ar": "مرتبك", "en": "confused"}, {"ar": "قلق", "en": "worried"}, {"ar": "مشوش", "en": "deranged"}, {"ar": "خائف", "en": "afraid"}, {"ar": "سعيد (مسرور)", "en": "happy"}, {"ar": "حزين", "en": "sad"}, {"ar": "شجاع", "en": "courageous"}, {"ar": "جبان", "en": "coward"}, {"ar": "طموح", "en": "ambitious"}, {"ar": "معجب", "en": "admirable"}, {"ar": "غائر من", "en": "to be jealous of"}, {"ar": "غائر على", "en": "to protect jealously"}, {"ar": "ودود", "en": "affectionate"}, {"ar": "كريم", "en": "generous"}, {"ar": "بخيل", "en": "miserly"}, {"ar": "طماع", "en": "greedy"}, {"ar": "كذاب", "en": "liar"}, {"ar": "أناني", "en": "selfish"}, {"ar": "متكبر", "en": "proud"}, {"ar": "متواضع", "en": "humble"}, {"ar": "شعور", "en": "feeling"}, {"ar": "تعب", "en": "tired"}, {"ar": "بكاء", "en": "crying"}, {"ar": "احتقار", "en": "contempt"}, {"ar": "اعتماد على الذات", "en": "self-dependence"}, {"ar": "خفيف", "en": "light"}, {"ar": "ثقيل", "en": "heavy"}, {"ar": "قديم", "en": "old"}, {"ar": "حسد", "en": "envy"}, {"ar": "صدق", "en": "believe"}, {"ar": "غدر", "en": "betrayal"}, {"ar": "صبر", "en": "patient"}, {"ar": "لوم", "en": "blame"}, {"ar": "الحق", "en": "truth"}, {"ar": "خيانة", "en": "treason"}, {"ar": "إيثار", "en": "preference"}, {"ar": "تضحية", "en": "self sacrifice"}, {"ar": "شفقة", "en": "pity"}, {"ar": "ذكي", "en": "intelligent"}, {"ar": "أمام", "en": "in front of"}, {"ar": "بجانب", "en": "side"}, {"ar": "بعيد", "en": "far"}, {"ar": "بين", "en": "between"}, {"ar": "تحت", "en": "under"}, {"ar": "حول", "en": "around"}, {"ar": "خارج", "en": "outside"}, {"ar": "خلف", "en": "back"}, {"ar": "داخل", "en": "inside"}, {"ar": "فوق", "en": "up"}, {"ar": "قريب", "en": "near"}, {"ar": "من خلال", "en": "through"}, {"ar": "هنا", "en": "here"}, {"ar": "هناك", "en": "there"}, {"ar": "يسار", "en": "left"}, {"ar": "يمين", "en": "right"}, {"ar": "أهلا وسهلاً", "en": "welcome"}, {"ar": "السلام عليكم", "en": "greeting"}, {"ar": "تفضل", "en": "here you are"}, {"ar": "جار", "en": "neighbor"}, {"ar": "شكراً", "en": "thanks"}, {"ar": "صديق", "en": "friend"}, {"ar": "ضيف", "en": "guest"}, {"ar": "عدو", "en": "enemy"}, {"ar": "عيب", "en": "fault"}, {"ar": "هدية", "en": "gift"}, {"ar": "بيت", "en": "house"}, {"ar": "جدار", "en": "wall"}, {"ar": "سقف", "en": "roof"}, {"ar": "باب", "en": "door"}, {"ar": "شباك", "en": "window"}, {"ar": "غرفة", "en": "room"}, {"ar": "غرفة نوم", "en": "bedroom"}, {"ar": "سرير", "en": "bed"}, {"ar": "مرتبة سرير ( حشية)", "en": "mattress"}, {"ar": "شرشف ( غطاء سرير)", "en": "bedsheet"}, {"ar": "وسادة ( مخدة)", "en": "pillow"}, {"ar": "شماعة ( مشجب)", "en": "clothes rail"}, {"ar": "خزانة ملابس", "en": "wardrobe"}, {"ar": "مطبخ", "en": "kitchen"}, {"ar": "فرن غازي", "en": "Oven"}, {"ar": "بوتاغاز (طابخ)", "en": "cooker"}, {"ar": "طبق ( صحن)", "en": "dish"}, {"ar": "سكين", "en": "knife"}, {"ar": "شوكة", "en": "fork"}, {"ar": "ملعقة", "en": "spoon"}, {"ar": "فنجان", "en": "cupful"}, {"ar": "مجمد (فريزر)", "en": "freezer"}, {"ar": "كأس ( كوب)", "en": "cup"}, {"ar": "حافظ حرارة ( ترمس)", "en": "thermos"}, {"ar": "غرفة طعام", "en": "food room"}, {"ar": "إبريق", "en": "pitcher"}, {"ar": "طاولة", "en": "table"}, {"ar": "كنكة ( دلة)", "en": "dalah"}, {"ar": "دورة مياه (حمام)", "en": "bathroom"}, {"ar": "كرسي", "en": "chair"}, {"ar": "غسالة", "en": "washing machine"}, {"ar": "منشفة", "en": "towel carpet"}, {"ar": "سجادة (زربية)", "en": "carpet"}, {"ar": "موكيت ( فرش أرضي) moquette", "en": "moquette"}, {"ar": "ثريا (نجفة)", "en": "chandelier"}, {"ar": "مسجل", "en": "cassette"}, {"ar": "شريط كاست", "en": "cassette tape"}, {"ar": "تلفزيون (تلفاز)", "en": "television"}, {"ar": "طبق هوائي (دش)", "en": "satellite"}, {"ar": "شريط فيديو", "en": "video tape"}, {"ar": "كاميرا فيديو", "en": "video camera"}, {"ar": "كاميرا فوتوغرافية", "en": "photo camera"}, {"ar": "هاتف ( تلفون)", "en": "telephone"}, {"ar": "غرفة ضيوف", "en": "guests room"}, {"ar": "فيديو", "en": "video"}, {"ar": "مبخرة", "en": "censer"}, {"ar": "مدفأة", "en": "heater"}, {"ar": "مفتاح", "en": "key"}, {"ar": "مروحة", "en": "fan"}, {"ar": "تدفئة مركزية", "en": "central heater"}, {"ar": "كهرباء", "en": "electrics"}, {"ar": "مكيف", "en": "air conditioner"}, {"ar": "سلك كهربائي", "en": "wire"}, {"ar": "قابس كهربائي ( فيش)", "en": "plug"}, {"ar": "حقيبة سفر", "en": "bag"}, {"ar": "مكواة", "en": "iron"}, {"ar": "ميزان حرارة جوي", "en": "thermometer"}, {"ar": "الله تعالى", "en": "God"}, {"ar": "محمد رسول الله", "en": "Muhammad is the Messenger of Allah"}, {"ar": "عيسى المسيح", "en": "Essa Christ"}, {"ar": "القرآن الكريم", "en": "The Holy Quran"}, {"ar": "الخلفاء الراشدون", "en": "Rightly Guided Caliphs"}, {"ar": "السنة النبوية", "en": "Sunnah"}, {"ar": "أركان الإسلام", "en": "Pillars of Islam"}, {"ar": "أركان الإيمان", "en": "Pillars of Faith"}, {"ar": "الشهادتين", "en": "The two certificates"}, {"ar": "يصلي / الصلاة", "en": "pray"}, {"ar": "الزكاة", "en": "zakat"}, {"ar": "الصوم", "en": "Fasting"}, {"ar": "العمرة", "en": "Umrah"}, {"ar": "الحج", "en": "Pilgrimage"}, {"ar": "ملائكة", "en": "Angels"}, {"ar": "رسول", "en": "messenger"}, {"ar": "يوم القيامة", "en": "Doomsday"}, {"ar": "القضاء والقدر", "en": "Fate and destiny"}, {"ar": "أركان الصلاة", "en": "Pillars of prayer"}, {"ar": "خير", "en": "Good"}, {"ar": "النية", "en": "Intention"}, {"ar": "شر", "en": "Evil"}, {"ar": "طهارة", "en": "purity"}, {"ar": "مبطلات الصلاة", "en": "Prayer invalidators"}, {"ar": "تيمم", "en": "tayammum"}, {"ar": "يتوضأ / وضوء", "en": "ablution"}, {"ar": "يؤذن", "en": "authorized"}, {"ar": "مسح على الخفين", "en": "Wipe on the slippers"}, {"ar": "صلاة الفجر", "en": "Al-fajr prayer"}, {"ar": "صلاة الظهر", "en": "Salat Aduher"}, {"ar": "صلاة العصر", "en": "Asr prayer"}, {"ar": "صلاة المغرب", "en": "Maghreb's prayer"}, {"ar": "صلاة العشاء", "en": "eshaa pray"}, {"ar": "خطبة", "en": "speech"}, {"ar": "خطبة الجمعة", "en": "Friday sermon"}, {"ar": "خطيب", "en": "Fiance"}, {"ar": "خطبة العيد", "en": "Eid sermon"}, {"ar": "مسجد", "en": "Mosque"}, {"ar": "سورة", "en": "surah"}, {"ar": "إمام", "en": "Before"}, {"ar": "سورة الفاتحة", "en": "Al-Fatihah"}, {"ar": "آية", "en": "any"}, {"ar": "ليلة القدر", "en": "Night of Power"}, {"ar": "عيد", "en": "Feast"}, {"ar": "عيد الفطر", "en": "Eid al-Fitr"}, {"ar": "عيد الأضحى", "en": "Eid al-Adha"}, {"ar": "إحرام", "en": "Ihram"}, {"ar": "مكة", "en": "Mecca"}, {"ar": "الكعبة", "en": "Kaaba"}, {"ar": "المدينة المنورة", "en": "Medina"}, {"ar": "منى", "en": "Mona"}, {"ar": "جبل عرفات", "en": "Arafat Mountain"}, {"ar": "الصفا والمروة", "en": "Safa and Marwa"}, {"ar": "مزدلفة", "en": "Muzdalifah"}, {"ar": "رمي الجمرات", "en": "Throwing pebbles"}, {"ar": "طواف", "en": "circumambulation"}, {"ar": "ماء زمزم", "en": "Zamzam water"}, {"ar": "الأضحية", "en": "the sacrifice"}, {"ar": "فك الإحرام", "en": "break the ihram"}, {"ar": "طواف الوداع", "en": "farewell circumambulation"}, {"ar": "المسجد الأقصى", "en": "Al-Aqsa Mosque"}, {"ar": "يسبح", "en": "swim"}, {"ar": "الحمد لله", "en": "Thank God"}, {"ar": "سبحان الله", "en": "How great is our God"}, {"ar": "إيمان", "en": "Faith"}, {"ar": "الشرك بالله", "en": "Polytheism"}, {"ar": "أعوذ بالله", "en": "I seek refuge in God"}, {"ar": "شيطان", "en": "Satan"}, {"ar": "جن", "en": "genie"}, {"ar": "الضالون", "en": "the lost"}, {"ar": "المغضوب عليهم", "en": "angered them"}, {"ar": "صنم", "en": "fetish"}, {"ar": "زنى", "en": "fornication"}, {"ar": "الجنة", "en": "the Paradise"}, {"ar": "النار", "en": "fire"}, {"ar": "روح", "en": "spirit"}, {"ar": "حقوق", "en": "rights"}, {"ar": "واجبات", "en": "Duties"}, {"ar": "حسنات", "en": "Deeds"}, {"ar": "سيئات", "en": "sins"}, {"ar": "حلال", "en": "halal"}, {"ar": "حرام", "en": "forbidden"}, {"ar": "مغفرة", "en": "forgiveness"}, {"ar": "دين", "en": "religion"}, {"ar": "مسيحي", "en": "Christian"}, {"ar": "يهودي", "en": "Jewish"}, {"ar": "كنيسة", "en": "church"}, {"ar": "إسراء ومعراج", "en": "Isra and Miraj"}, {"ar": "حواء", "en": "Eve"}, {"ar": "آدم", "en": "Adam"}, {"ar": "صدقة", "en": "charity"}, {"ar": "نبي", "en": "Prophet"}, {"ar": "هداية", "en": "guidance"}, {"ar": "أمانة", "en": "honesty"}, {"ar": "شهيد", "en": "martyr"}, {"ar": "حقوق الوالدين", "en": "Parental rights"}, {"ar": "عقوق الوالدين", "en": "Disobedience to parents"}, {"ar": "مسلم", "en": "Muslim"}, {"ar": "رحمة", "en": "Mercy"}, {"ar": "عيد رأس السنة", "en": "New Year's Holiday"}, {"ar": "فروض", "en": "homework"}, {"ar": "قبة الصخرة", "en": "Dome of the Rock"}, {"ar": "خلق", "en": "Create"}, {"ar": "مهندس", "en": "engineer"}, {"ar": "مصور فوتوغرافي", "en": "photographer"}, {"ar": "جزار / قصاب", "en": "Meat man"}, {"ar": "سائق", "en": "driver"}, {"ar": "صائغ", "en": "jeweler"}, {"ar": "خادم", "en": "servant"}, {"ar": "رئيس قسم", "en": "chairman"}, {"ar": "حداد", "en": "blacksmith"}, {"ar": "لحام كهربائي", "en": "weld"}, {"ar": "مترجم لغة الإشارة", "en": "Sign language translator"}, {"ar": "مذيع", "en": "announcer"}, {"ar": "مترجم لغات", "en": "translator"}, {"ar": "مدير", "en": "manager"}, {"ar": "سفير", "en": "ambassador"}, {"ar": "وزير", "en": "minister"}, {"ar": "ملك / سلطان", "en": "King"}, {"ar": "أمير البلاد / رئيس الجمهورية", "en": "Premier Minister"}, {"ar": "شيخ", "en": "sheikh"}, {"ar": "محافظ / وال", "en": "governor"}, {"ar": "ولي عهد / وكيل وزارة", "en": "under secretary of state"}, {"ar": "رئيس مجلس الشعب (النواب)", "en": "speaker"}, {"ar": "أمين عام", "en": "general secretary"}, {"ar": "صحفي", "en": "journalist"}, {"ar": "رسام", "en": "draftsman"}, {"ar": "خياط / تارزي", "en": "tailor"}, {"ar": "ضابط", "en": "policeman"}, {"ar": "طيار", "en": "pilot"}, {"ar": "جندي", "en": "soldier"}, {"ar": "حلاق", "en": "barber"}, {"ar": "صباغ", "en": "dyer"}, {"ar": "رجل إطفاء / دفاع مدني", "en": "fireman"}, {"ar": "نجار", "en": "carpenter"}, {"ar": "معلم / مدرس", "en": "teacher"}, {"ar": "طباخ", "en": "chef"}, {"ar": "فلاح", "en": "farmer"}, {"ar": "موظف", "en": "agent"}, {"ar": "أمين صندوق", "en": "treasurer"}, {"ar": "صيدلي", "en": "pharmacist"}, {"ar": "طبيب", "en": "doctor"}, {"ar": "ممرضة", "en": "nurse"}, {"ar": "ممرض", "en": "orderly"}, {"ar": "محام", "en": "lawyer"}, {"ar": "انتقال", "en": "traveling"}, {"ar": "تعيين", "en": "appointment"}]};
+const MAX_HISTORY = 200;
+// Must match MAX_TEXT_LENGTH in src/api/speech.py.
+const MAX_SPEECH_CHARACTERS = 1000;
+
+function socketUrl(location) {
+    return `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/live-signs`;
+}
+
+function acceptedPrediction(message) {
+    const word = message?.detected_sign?.sign_ar;
+    const confidence = message?.confidence;
+    if (typeof word !== 'string' || !word.trim() || !Number.isFinite(confidence)) return null;
+    if (confidence < 0.8 || confidence > 1) return null;
+    return { word: word.trim(), english: String(message.detected_sign.sign_en || ''), confidence };
+}
+
+function appendRecord(records, prediction, now = new Date()) {
+    return [...records, { ...prediction, at: now.toISOString() }].slice(-MAX_HISTORY);
+}
+
+function appendWord(text, word) {
+    return `${text.trim()} ${word}`.trim();
+}
+
+function wordForLanguage(prediction, language) {
+    return String((language === 'en' ? prediction?.english : prediction?.word) ?? '').trim();
+}
+
+function appendBilingualDrafts(drafts, prediction) {
+    return Object.fromEntries(['ar', 'en'].map(language => {
+        const word = wordForLanguage(prediction, language);
+        return [language, word ? appendWord(drafts[language] || '', word) : (drafts[language] || '')];
+    }));
+}
+
+function voiceMatchesLanguage(voice, language) {
+    return (language === 'en' ? /^en(?:-|_|$)/i : /^ar(?:-|_|$)/i).test(voice.lang);
+}
+
+// The exact centered square sent for inference: [sourceX, sourceY, side].
+function centerSquare(width, height) {
+    const side = Math.min(width, height);
+    return [(width - side) / 2, (height - side) / 2, side];
+}
+
+// Clear stays available while any draft (including the hidden language) or history has data.
+function canClear(drafts, activeText, records) {
+    return Boolean(String(activeText ?? '').trim()) || Object.values(drafts).some(text => String(text ?? '').trim()) || records.length > 0;
+}
+
+// Browsers report these when speech is stopped on purpose (a newer request, Clear, or a
+// language change). They are not failures and must not replace the current message.
+function isExpectedSpeechInterruption(errorCode) {
+    return errorCode === 'canceled' || errorCode === 'interrupted';
+}
+
+// Translation key for a failed speech attempt. `error` is an Error (audio/fetch path, may
+// carry an HTTP `status`) or a SpeechSynthesis error code string (browser-voice path).
+function speechErrorKey(error) {
+    const name = typeof error === 'string' ? error : error?.name;
+    if (name === 'NotAllowedError' || name === 'not-allowed') return 'speechBlocked';
+    if (error?.status === 429) return 'speechBusy';
+    return 'speechError';
+}
+
+const translations = {
+    ar: {
+        pageTitle: 'إشارة | Isharah',
+        description: 'إشارة — تعرّف على لغة الإشارة العربية وحوّل الكلمات إلى نص وصوت بالعربية أو الإنجليزية.',
+
+        home: 'إشارة — الرئيسية',
+        brand: 'إشارة',
+        brandSecondary: 'ISHARAH',
+        tagline: 'من الحركة إلى الكلمة',
+        workspace: 'مساحة محمد الخاصة',
+
+        interfaceLanguage: 'لغة الواجهة',
+
+        eyebrow: 'لغة تُرى. وكلمات تُسمع.',
+        headline: 'لكل إشارة',
+        headlineAccent: 'صوت.',
+
+        lead: 'تعرّف على لغة الإشارة العربية، واختر عرض الكلمات ونطقها بالعربية أو الإنجليزية.',
+        edition: 'نسخة شخصية',
+        isolated: 'تعرّف على كلمات منفردة',
+
+        inputLanguage: 'الإدخال دائمًا: لغة الإشارة العربية',
+        languageHint: 'لغة الواجهة هي نفسها لغة النص والصوت. لكل لغة نصها الخاص، ولا يُحذف شيء عند التبديل.',
+
+        cameraTitle: 'مساحة الإشارة',
+        cameraOff: 'الكاميرا متوقفة',
+        webcamLabel: 'عرض الكاميرا',
+        cameraPrompt: 'ابدأ بإشارة واحدة',
+        cameraGuide: 'اجعل الوجه واليدين ظاهرين، واستخدم إضاءة واضحة وخلفية بسيطة.',
+        cameraChoice: 'الكاميرا تعمل فقط عند اختيارك',
+        cameraLive: 'الكاميرا تعمل',
+        start: 'تشغيل الكاميرا',
+        stop: 'إيقاف',
+        pauseHint: 'توقّف قليلًا بين كل إشارتين',
+        checking: 'جارٍ التحقق من جاهزية النظام…',
+
+        predictionTitle: 'الكلمة المتوقعة',
+        liveResult: 'النتيجة المباشرة',
+        awaiting: 'بانتظار الإشارة',
+        nextWord: 'جاهز للكلمة التالية',
+        lastRecognized: 'آخر كلمة متعرّف عليها',
+        confidence: 'ثقة النموذج',
+        confidenceNote: 'ثقة النموذج ليست قياسًا لدقة النظام، وقد تكون التوقعات غير صحيحة.',
+        sessionTitle: 'سجل الجلسة',
+        wordCount: 'الكلمات: {count}',
+        historyEmpty: 'الكلمات المتعرّف عليها ستظهر هنا.',
+
+        textEyebrow: 'صوتك، بطريقتك',
+        textTitle: 'النص المجمّع',
+        autoSpeak: 'نطق الكلمات تلقائيًا',
+        editableLabel: 'النص المجمّع — قابل للتعديل',
+        textPlaceholder: 'الكلمات ستظهر هنا… ويمكنك تعديل النص قبل نطقه.',
+        listen: 'استمع إلى النص',
+        save: 'حفظ النص',
+        clear: 'مسح الجلسة',
+        voice: 'الصوت',
+        voiceSelect: 'اختيار الصوت',
+        loadingVoices: 'جارٍ البحث عن صوت…',
+
+        translationNote: 'في وضع English تظهر الكلمة الإنجليزية المقابلة لكل إشارة عربية، وليست ترجمة نحوية للجمل. النص المكتوب يدويًا لا يُترجم.',
+
+        guideLabel: 'إرشادات الاستخدام',
+        guide1Title: 'جهّز الكادر',
+        guide1: 'أبقِ وجهك ويديك كاملتين داخل إطار الكاميرا.',
+        guide2Title: 'أدِّ كلمة واحدة',
+        guide2: 'لغة الإشارة المدخلة عربية في كلا وضعي الإخراج.',
+        guide3Title: 'اختر ثم استمع',
+        guide3: 'اختر العربية أو الإنجليزية من أعلى الصفحة، وراجع النص ثم استمع.',
+
+        vocabularyTitle: 'استعرض مفردات النموذج',
+        searchLabel: 'البحث في المفردات',
+        searchPlaceholder: 'ابحث عن كلمة بالعربية أو الإنجليزية…',
+        noMatches: 'لا توجد كلمات مطابقة.',
+        vocabularyLoading: '(جارٍ التحميل…)',
+        vocabularyUnavailable: '(غير متاح حاليًا)',
+        vocabularyFailed: 'تعذّر تحميل المفردات. أعد تحميل الصفحة أو أعد تشغيل التطبيق.',
+        footer: 'مساحة محمد الشخصية · نموذج تجريبي للتعرّف على الكلمات',
+
+        previewOnly: 'معاينة الواجهة فقط. شغّل Start-Isharah.command لتفعيل التعرّف بالكاميرا.',
+        missingModel: 'ملفات النموذج غير مكتملة. انقلها من حزمة النماذج إلى مجلدات المشروع، ثم أعد تشغيل التطبيق.',
+        runtimeFailed: 'تعذّر تحميل محرك التعرّف. راجع نافذة التشغيل وأعد تثبيت المتطلبات.',
+        ready: 'النظام جاهز. تُعالَج صور الكاميرا في خادم التطبيق، ولا يحفظ التطبيق الصور.',
+        serverUnavailable: 'تعذّر الاتصال بخادم التعرّف. شغّل Start-Isharah.command ثم أعد تحميل الصفحة.',
+        connected: 'متصل · مباشر',
+        signing: 'أدِّ كلمة واحدة، وتوقّف قليلًا قبل الكلمة التالية.',
+        invalidResponse: 'وصلت استجابة غير صالحة من الخادم.',
+        disconnected: 'انقطع الاتصال. يمكنك تشغيل الكاميرا مرة أخرى.',
+        socketError: 'تعذّر الاتصال بخادم التعرّف. تحقّق من نافذة تشغيل التطبيق.',
+        timeout: 'انتهت مهلة الاتصال. أعد المحاولة بعد التحقق من الخادم.',
+        cameraDenied: 'لم يُسمح بالوصول إلى الكاميرا. امنح الإذن من إعدادات المتصفح ثم أعد المحاولة.',
+        cameraError: 'تعذّر تشغيل الكاميرا. تأكد من توصيلها وإغلاق التطبيقات الأخرى التي تستخدمها.',
+        stopped: 'الكاميرا متوقفة. النص يبقى في هذه الجلسة حتى تمسحه أو تغلق الصفحة.',
+        modelUnavailable: 'النموذج غير جاهز. أكمل إعداد التطبيق ثم أعد المحاولة.',
+        sessionSetupFailed: 'تعذّر تجهيز تتبّع اليد والوجه لهذه الجلسة. أعد تشغيل التطبيق ثم حاول مرة أخرى.',
+        englishUnavailable: 'لا يتوفر مقابل إنجليزي لهذه الإشارة. لم تُضف كلمة عربية إلى النص الإنجليزي.',
+
+        noArabicVoice: 'لا يوجد صوت عربي مثبت',
+        noEnglishVoice: 'لا يوجد صوت إنجليزي مثبت',
+        localVoice: 'محلي',
+        browserVoice: 'عبر المتصفح',
+        macVoice: 'صوت الجهاز',
+        missingVoice: 'لا يوجد صوت عربي متاح. أضف صوتًا عربيًا من إعدادات النظام (تسهيلات الاستخدام ← المحتوى المنطوق). يبقى عرض النص وحفظه متاحين.',
+        localVoiceNote: 'المتصفح يذكر أن هذا الصوت محلي. إذا لم تسمع شيئًا فشغّل التطبيق عبر Start-Isharah.command ليُستخدم صوت الجهاز.',
+        macVoiceNote: 'يُنطق النص بصوت الجهاز على هذا الكمبيوتر، ولا يُرسل إلى أي خدمة خارجية.',
+        browserVoiceNote: 'قد ترسل خدمة النطق في المتصفح النص إلى مزوّد الصوت. اختر صوتًا محليًا إذا رغبت في إبقاء النص على جهازك.',
+        speechError: 'تعذّر تشغيل الصوت. تأكد من أن صوت الجهاز غير مكتوم، ثم جرّب صوتًا آخر أو أعد تشغيل التطبيق.',
+        speechBlocked: 'منع المتصفح تشغيل الصوت. اضغط «استمع إلى النص» مرة أخرى.',
+        speaking: 'جارٍ النطق…',
+        speechBusy: 'الجهاز ما زال ينطق نصًا سابقًا. انتظر لحظة ثم اضغط «استمع إلى النص».',
+        speechTooLong: 'النص أطول من 1000 حرف، وهو الحد الأقصى للنطق مرة واحدة. اختصره أو انطقه على أجزاء؛ النص نفسه محفوظ.',
+    },
+    en: {
+        pageTitle: 'Isharah | إشارة',
+        description: 'Isharah — recognize Arabic signs and turn words into Arabic or English text and speech.',
+
+        home: 'Isharah — Home',
+        brand: 'Isharah',
+        brandSecondary: 'إشارة',
+        tagline: 'From movement to meaning',
+        workspace: "Mohammed’s private workspace",
+
+        interfaceLanguage: 'Interface language',
+
+        eyebrow: 'A language you see. Words you hear.',
+        headline: 'Every sign has',
+        headlineAccent: 'a voice.',
+
+        lead: 'Recognize Arabic Sign Language and choose Arabic or English words and speech.',
+        edition: 'Personal edition',
+        isolated: 'Isolated-word recognition',
+
+        inputLanguage: 'Input always: Arabic Sign Language',
+        languageHint: 'The interface language is also the text and speech language. Each language keeps its own text; switching never deletes it.',
+
+        cameraTitle: 'Signing space',
+        cameraOff: 'Camera off',
+        webcamLabel: 'Camera view',
+        cameraPrompt: 'Start with one sign',
+        cameraGuide: 'Keep your face and hands visible, with good lighting and a simple background.',
+        cameraChoice: 'The camera starts only when you choose',
+        cameraLive: 'Camera on',
+        start: 'Start camera',
+        stop: 'Stop',
+        pauseHint: 'Pause briefly between signs',
+        checking: 'Checking system readiness…',
+
+        predictionTitle: 'Predicted word',
+        liveResult: 'LIVE RESULT',
+        awaiting: 'Waiting for a sign',
+        nextWord: 'Ready for the next word',
+        lastRecognized: 'Last recognized word',
+        confidence: 'Model confidence',
+        confidenceNote: 'Confidence is not measured system accuracy. Predictions may be incorrect.',
+        sessionTitle: 'Session history',
+        wordCount: 'Words: {count}',
+        historyEmpty: 'Recognized words will appear here.',
+
+        textEyebrow: 'Your voice, your way',
+        textTitle: 'Collected text',
+        autoSpeak: 'Speak words automatically',
+        editableLabel: 'Collected text — editable',
+        textPlaceholder: 'Words will appear here… You can edit the text before speaking.',
+        listen: 'Listen to text',
+        save: 'Save text',
+        clear: 'Clear session',
+        voice: 'Voice',
+        voiceSelect: 'Choose a voice',
+        loadingVoices: 'Looking for a voice…',
+
+        translationNote: 'In English mode each recognized Arabic sign is shown as its English vocabulary label, not a grammatical sentence translation. Typed text is never translated.',
+
+        guideLabel: 'How to use',
+        guide1Title: 'Frame yourself',
+        guide1: 'Keep your face and both hands fully within the camera frame.',
+        guide2Title: 'Sign one word',
+        guide2: 'The input is Arabic Sign Language in both output modes.',
+        guide3Title: 'Choose and listen',
+        guide3: 'Choose Arabic or English at the top of the page, review the text, then listen.',
+
+        vocabularyTitle: 'Explore model vocabulary',
+        searchLabel: 'Search vocabulary',
+        searchPlaceholder: 'Search for an Arabic or English word…',
+        noMatches: 'No matching words.',
+        vocabularyLoading: '(loading…)',
+        vocabularyUnavailable: '(currently unavailable)',
+        vocabularyFailed: 'The vocabulary could not load. Reload the page or restart the app.',
+        footer: "Mohammed’s personal workspace · Experimental word recognition",
+
+        previewOnly: 'Interface preview only. Run Start-Isharah.command to enable camera recognition.',
+        missingModel: 'Model files are incomplete. Copy them from your model bundle into the project folders, then restart the app.',
+        runtimeFailed: 'The recognition runtime could not load. Check the terminal and reinstall dependencies.',
+        ready: 'System ready. Camera frames are processed by the application server and are not saved by the app.',
+        serverUnavailable: 'The recognition server is unavailable. Run Start-Isharah.command, then reload this page.',
+        connected: 'Connected · Live',
+        signing: 'Sign one word, then pause briefly before the next.',
+        invalidResponse: 'The server returned an invalid response.',
+        disconnected: 'Connection lost. You can start the camera again.',
+        socketError: 'Could not connect to the recognition server. Check the application terminal.',
+        timeout: 'Connection timed out. Check the server and try again.',
+        cameraDenied: 'Camera access was denied. Allow access in your browser settings, then try again.',
+        cameraError: 'Could not start the camera. Check that it is connected and not in use by another app.',
+        stopped: 'Camera off. Text stays in this session until you clear it or close the page.',
+        modelUnavailable: 'The model is not ready. Finish setup and try again.',
+        sessionSetupFailed: 'Hand and face tracking could not start for this session. Restart the app and try again.',
+        englishUnavailable: 'No English label is available for this sign. Arabic text was not inserted into English output.',
+
+        noArabicVoice: 'No Arabic voice installed',
+        noEnglishVoice: 'No English voice installed',
+        localVoice: 'local',
+        browserVoice: 'browser service',
+        macVoice: 'this Mac',
+        missingVoice: 'No English voice is available. Add one in System Settings → Accessibility → Spoken Content. Text display and remain available.',
+        localVoiceNote: 'The browser reports this voice as local. If you hear nothing, run the app with Start-Isharah.command so the Mac voice is used.',
+        macVoiceNote: 'Speech is produced by this Mac’s own voice on this computer; text is not sent to any external service.',
+        browserVoiceNote: 'The browser speech service may send text to its voice provider. Choose a local voice to keep speech processing on your device.',
+        speechError: 'Speech could not play. Check that the Mac is not muted, then try another voice or restart the app.',
+        speechBlocked: 'The browser blocked audio playback. Press “Listen to text” again.',
+        speaking: 'Speaking…',
+        speechBusy: 'The Mac is still speaking earlier text. Wait a moment, then press “Listen to text”.',
+        speechTooLong: 'The text is longer than 1000 characters, the most that can be spoken at once. Shorten it or speak it in parts; the text itself is kept.',
+    }
+};
+
+function translate(language, key, values = {}) {
+    const template = translations[language === 'en' ? 'en' : 'ar'][key];
+    if (template === undefined) throw new Error(`Unknown translation key: ${key}`);
+    return template.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
+}
+
+// Isharah page controller: camera → WebSocket → recognized words → bilingual text → speech.
+// Pure, testable helpers live in session-core.js; all visible text comes from i18n.js.
+
+const FRAMES_PER_SECOND = 15;
+const START_TIMEOUT_MS = 12000;
+const DEFAULT_VOICES = { ar: 'Majed', en: 'Samantha' };
+
+class IsharahApp {
+    constructor() {
+        this.elements = Object.fromEntries(Array.from(document.querySelectorAll('[id]'), el => [el.id, el]));
+        this.isPreview = window.location.protocol === 'file:';
+
+        // Camera and recognition socket.
+        this.stream = null;
+        this.socket = null;
+        this.running = false;
+        this.starting = false;
+        this.sending = false;
+        this.timer = null;
+        // Every start/stop increments this number. Callbacks remember the number they were
+        // created with and ignore themselves if it changed, so a late event from an old
+        // camera session can never affect the current one.
+        this.generation = 0;
+
+        // One language drives the interface, the visible text and the speech voice.
+        // Each language keeps its own draft so switching never loses typed text.
+        this.language = 'ar';
+        this.drafts = { ar: '', en: '' };
+        this.records = [];
+        this.lastPrediction = null;
+        this.messageKey = 'checking';
+        this.messageError = false;
+
+        // Speech. `macVoices` is undefined while the server is asked which Mac voices exist.
+        this.macVoices = this.isPreview ? { ar: [], en: [] } : undefined;
+        this.voices = [];
+        this.voicePreferences = { ar: '', en: '' };
+        this.voiceMessageKey = null;
+        this.voiceMessageError = false;
+        // Like `generation`, but for speech: a newer request, Clear or a language change
+        // increments it, and callbacks from older requests are ignored.
+        this.speechRequest = 0;
+        this.audio = null;
+        this.utterance = null;
+        this.speechDownload = null; // AbortController of the pending /api/speech request
+
+        this.vocabulary = [];
+        this.vocabularyState = 'loading';
+
+        this.bindEvents();
+        this.setLanguage('ar');
+        this.checkReadiness();
+        this.loadMacVoices();
+        this.loadVocabulary();
+    }
+
+    bindEvents() {
+        const el = this.elements;
+        el['btn-start'].onclick = () => this.start();
+        el['btn-stop'].onclick = () => this.stop();
+        el['btn-speak'].onclick = () => this.speak(el['sentence-output'].value);
+        el['btn-export'].onclick = () => this.exportText();
+        el['btn-clear'].onclick = () => this.clear();
+        el['sentence-output'].oninput = () => {
+            this.drafts = { ...this.drafts, [this.language]: el['sentence-output'].value };
+            this.updateTextControls();
+        };
+        el['ui-language'].onchange = () => this.setLanguage(el['ui-language'].value);
+        el['voice-select'].onchange = () => {
+            this.voicePreferences[this.language] = el['voice-select'].value;
+            this.updateVoiceMessage();
+        };
+        el['word-search'].oninput = () => this.renderVocabulary();
+        window.addEventListener('pagehide', () => this.stop());
+        if ('speechSynthesis' in window) {
+            // Browsers load their voice list asynchronously and announce it with this event.
+            window.speechSynthesis.addEventListener('voiceschanged', () => this.loadVoices());
+        }
+    }
+
+    t(key, values) {
+        return translate(this.language, key, values);
+    }
+
+    // ----- Language -------------------------------------------------------------------
+
+    setLanguage(language) {
+        const text = this.elements['sentence-output'];
+        // Save what is on screen into the current language's draft before switching.
+        this.drafts = { ...this.drafts, [this.language]: text.value };
+        this.voicePreferences[this.language] = this.elements['voice-select'].value;
+        this.stopSpeech();
+        this.language = language === 'en' ? 'en' : 'ar';
+        this.voiceMessageKey = null;
+        text.value = this.drafts[this.language];
+        text.lang = this.language;
+        text.dir = this.language === 'ar' ? 'rtl' : 'ltr';
+        this.renderInterface();
+    }
+
+    renderInterface() {
+        document.documentElement.lang = this.language;
+        document.documentElement.dir = this.language === 'ar' ? 'rtl' : 'ltr';
+        document.title = this.t('pageTitle');
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+            element.textContent = this.t(element.dataset.i18n);
+        });
+        for (const attribute of ['placeholder', 'aria-label', 'content']) {
+            document.querySelectorAll(`[data-i18n-${attribute}]`).forEach(element => {
+                element.setAttribute(attribute, this.t(element.getAttribute(`data-i18n-${attribute}`)));
+            });
+        }
+        this.elements['ui-language'].value = this.language;
+        this.elements['connection-status'].textContent = this.t(this.running ? 'connected' : 'cameraOff');
+        this.message(this.messageKey, this.messageError);
+        this.renderPrediction();
+        this.renderHistory();
+        this.renderVocabulary();
+        this.loadVoices();
+    }
+
+    message(key, error = false) {
+        // Messages are stored as translation keys so a language change re-renders them.
+        this.messageKey = key;
+        this.messageError = error;
+        this.elements['system-message'].textContent = this.t(key);
+        this.elements['system-message'].classList.toggle('error', error);
+    }
+
+    // ----- Server readiness and camera ------------------------------------------------
+
+    async checkReadiness() {
+        if (this.isPreview) {
+            this.message('previewOnly', true);
+            return;
+        }
+        try {
+            const response = await fetch('/api/health', { cache: 'no-store' });
+            if (!response.ok) throw new Error('readiness request failed');
+            const health = await response.json();
+            this.elements['btn-start'].disabled = !health.ready;
+            if (!health.ready) {
+                this.message(health.missing_assets?.length ? 'missingModel' : 'runtimeFailed', true);
+                return;
+            }
+            this.message('ready');
+        } catch {
+            this.message('serverUnavailable', true);
+        }
+    }
+
+    async start() {
+        if (this.running || this.starting) return;
+        this.starting = true;
+        const generation = ++this.generation;
+        this.elements['btn-start'].disabled = true;
+        this.elements['btn-stop'].disabled = false;
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
+                audio: false,
+            });
+            if (generation !== this.generation) {
+                stream.getTracks().forEach(track => track.stop());
+                return;
+            }
+            this.stream = stream;
+            const video = this.elements.webcam;
+            video.srcObject = stream;
+            await video.play();
+            if (generation !== this.generation) return;
+            this.elements['camera-placeholder'].hidden = true;
+            this.elements['live-indicator'].hidden = false;
+            this.socket = new WebSocket(socketUrl(window.location));
+            const socket = this.socket;
+            socket.onopen = () => {
+                if (generation !== this.generation) {
+                    socket.close();
+                    return;
+                }
+                this.running = true;
+                this.starting = false;
+                this.elements['connection-status'].textContent = this.t('connected');
+                this.message('signing');
+                this.timer = window.setInterval(() => this.sendFrame(), 1000 / FRAMES_PER_SECOND);
+            };
+            socket.onmessage = event => {
+                if (generation !== this.generation) return;
+                try {
+                    this.handleMessage(JSON.parse(event.data));
+                } catch {
+                    this.message('invalidResponse', true);
+                }
+            };
+            socket.onclose = () => {
+                if (generation !== this.generation) return;
+                this.stop();
+                this.message('disconnected', true);
+            };
+            socket.onerror = () => {
+                if (generation !== this.generation) return;
+                this.stop();
+                this.message('socketError', true);
+            };
+            window.setTimeout(() => {
+                if (generation === this.generation && this.starting) {
+                    this.stop();
+                    this.message('timeout', true);
+                }
+            }, START_TIMEOUT_MS);
+        } catch (error) {
+            if (generation !== this.generation) return;
+            this.stop();
+            const denied = error?.name === 'NotAllowedError';
+            this.message(denied ? 'cameraDenied' : 'cameraError', true);
+        }
+    }
+
+    stop() {
+        ++this.generation;
+        this.running = false;
+        this.starting = false;
+        this.sending = false;
+        window.clearInterval(this.timer);
+        this.timer = null;
+        const socket = this.socket;
+        this.socket = null;
+        if (socket) {
+            socket.onclose = null;
+            socket.onerror = null;
+            socket.close();
+        }
+        this.stream?.getTracks().forEach(track => track.stop());
+        this.stream = null;
+        this.elements.webcam.srcObject = null;
+        this.elements['camera-placeholder'].hidden = false;
+        this.elements['live-indicator'].hidden = true;
+        this.elements['btn-start'].disabled = false;
+        this.elements['btn-stop'].disabled = true;
+        this.elements['connection-status'].textContent = this.t('cameraOff');
+        this.message('stopped');
+    }
+
+    sendFrame() {
+        const socket = this.socket;
+        const video = this.elements.webcam;
+        const socketBusy = socket?.readyState !== WebSocket.OPEN || socket.bufferedAmount > 131072;
+        if (!this.running || this.sending || socketBusy || video.readyState < 2) return;
+        const canvas = this.elements['process-canvas'];
+        canvas.width = canvas.height = 320;
+        // The preview shows this same centered square (styles.css: square video, object-fit: cover).
+        const [sourceX, sourceY, size] = centerSquare(video.videoWidth, video.videoHeight);
+        if (!size) return;
+        canvas.getContext('2d', { alpha: false }).drawImage(video, sourceX, sourceY, size, size, 0, 0, 320, 320);
+        const generation = this.generation;
+        this.sending = true;
+        canvas.toBlob(blob => {
+            if (generation !== this.generation) return;
+            this.sending = false;
+            if (blob && this.running && socket.readyState === WebSocket.OPEN) {
+                // First byte 0 = "do not send landmarks back"; the rest is the JPEG frame.
+                socket.send(new Blob([new Uint8Array([0]), blob]));
+            }
+        }, 'image/jpeg', 0.75);
+    }
+
+    // ----- Recognized words and text ------------------------------------------------
+
+    handleMessage(data) {
+        if (data.error) {
+            this.stop();
+            this.message(data.code === 'session_setup_failed' ? 'sessionSetupFailed' : 'modelUnavailable', true);
+            return;
+        }
+        if (data.status === 'idle') {
+            this.lastPrediction = null;
+            this.renderPrediction();
+            return;
+        }
+        const prediction = acceptedPrediction(data);
+        if (!prediction) return;
+        this.lastPrediction = prediction;
+        this.records = appendRecord(this.records, prediction);
+        // Every recognized sign is added to both drafts (Arabic word and English label),
+        // so switching language later shows the same words in the other language.
+        const onScreen = { ...this.drafts, [this.language]: this.elements['sentence-output'].value };
+        this.drafts = appendBilingualDrafts(onScreen, prediction);
+        this.elements['sentence-output'].value = this.drafts[this.language];
+        this.renderPrediction();
+        this.renderHistory();
+        this.updateTextControls();
+        const spokenWord = wordForLanguage(prediction, this.language);
+        if (!spokenWord) this.message('englishUnavailable', true);
+        if (spokenWord && this.elements['auto-speak'].checked) this.speak(spokenWord);
+    }
+
+    renderPrediction() {
+        const main = this.elements['prediction-text-main'];
+        const secondary = this.elements['prediction-text-secondary'];
+        main.lang = secondary.lang = this.language;
+        main.dir = secondary.dir = this.language === 'ar' ? 'rtl' : 'ltr';
+        if (!this.lastPrediction) {
+            main.textContent = this.t('awaiting');
+            secondary.textContent = this.t('nextWord');
+            this.elements['confidence-val'].textContent = '—';
+            this.elements['confidence-bar'].style.width = '0%';
+            return;
+        }
+        // Only the active language is shown; the other language is not mixed in.
+        main.textContent = wordForLanguage(this.lastPrediction, this.language) || '—';
+        secondary.textContent = this.t('lastRecognized');
+        const percent = `${Math.round(this.lastPrediction.confidence * 100)}%`;
+        this.elements['confidence-val'].textContent = percent;
+        this.elements['confidence-bar'].style.width = percent;
+    }
+
+    renderHistory() {
+        const list = this.elements['history-list'];
+        list.replaceChildren();
+        for (const record of [...this.records].reverse()) {
+            const li = document.createElement('li');
+            const word = document.createElement('span');
+            word.textContent = wordForLanguage(record, this.language) || '—';
+            word.lang = this.language;
+            word.dir = this.language === 'ar' ? 'rtl' : 'ltr';
+            const time = document.createElement('time');
+            time.dateTime = record.at;
+            time.textContent = new Date(record.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+            li.append(word, time);
+            list.append(li);
+        }
+        if (!this.records.length) {
+            const li = document.createElement('li');
+            li.className = 'empty-state';
+            li.textContent = this.t('historyEmpty');
+            list.append(li);
+        }
+        this.elements['word-count'].textContent = this.t('wordCount', { count: this.records.length });
+    }
+
+    updateTextControls() {
+        const hasText = Boolean(this.elements['sentence-output'].value.trim());
+        this.elements['btn-speak'].disabled = !hasText || !this.voices.length;
+        this.elements['btn-export'].disabled = !hasText;
+        // Clear also counts the hidden language's draft (review R5).
+        this.elements['btn-clear'].disabled = !canClear(this.drafts, this.elements['sentence-output'].value, this.records);
+    }
+
+    clear() {
+        this.records = [];
+        this.drafts = { ar: '', en: '' };
+        this.elements['sentence-output'].value = '';
+        this.stopSpeech();
+        this.voiceMessageKey = null;
+        this.lastPrediction = null;
+        this.renderPrediction();
+        this.renderHistory();
+        this.updateTextControls();
+        this.updateVoiceMessage();
+    }
+
+    exportText() {
+        const blob = new Blob(['﻿', this.elements['sentence-output'].value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `isharah-${this.language}-${new Date().toISOString().slice(0, 10)}.txt`;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ----- Voices and speech ----------------------------------------------------------
+    // When the app runs from its local server, speech uses the Mac's own voices through
+    // POST /api/speech (Chrome cannot use the Arabic Mac voice itself; see src/api/speech.py).
+    // The offline preview, or a computer without Mac voices, uses the browser's voices.
+
+    async loadMacVoices() {
+        if (this.isPreview) return;
+        try {
+            const response = await fetch('/api/voices', { cache: 'no-store' });
+            if (!response.ok) throw new Error('voice list request failed');
+            this.macVoices = await response.json();
+        } catch {
+            this.macVoices = { ar: [], en: [] };
+        }
+        this.loadVoices();
+    }
+
+    availableVoices(language) {
+        if (this.macVoices === undefined) return [];
+        const macNames = this.macVoices[language] ?? [];
+        if (macNames.length) {
+            return macNames.map(name => ({ id: `mac:${name}`, name, source: 'mac' }));
+        }
+        const browserVoices = 'speechSynthesis' in window ? window.speechSynthesis.getVoices() : [];
+        return browserVoices
+            .filter(voice => voiceMatchesLanguage(voice, language))
+            .sort((a, b) => Number(b.localService) - Number(a.localService))
+            .map(voice => ({ id: `browser:${voice.voiceURI}`, name: voice.name, source: 'browser', local: voice.localService, browserVoice: voice }));
+    }
+
+    loadVoices() {
+        const select = this.elements['voice-select'];
+        const preferred = this.voicePreferences[this.language];
+        this.voices = this.availableVoices(this.language);
+        select.replaceChildren();
+        if (this.macVoices === undefined) {
+            select.add(new Option(this.t('loadingVoices'), ''));
+        } else if (!this.voices.length) {
+            select.add(new Option(this.t(this.language === 'en' ? 'noEnglishVoice' : 'noArabicVoice'), ''));
+        } else {
+            for (const voice of this.voices) {
+                const kind = voice.source === 'mac' ? 'macVoice' : voice.local ? 'localVoice' : 'browserVoice';
+                select.add(new Option(`${voice.name} · ${this.t(kind)}`, voice.id));
+            }
+            const fallback = this.voices.find(voice => voice.name === DEFAULT_VOICES[this.language]) ?? this.voices[0];
+            select.value = this.voices.some(voice => voice.id === preferred) ? preferred : fallback.id;
+        }
+        this.voicePreferences[this.language] = select.value;
+        this.updateVoiceMessage();
+        this.updateTextControls();
+    }
+
+    selectedVoice() {
+        return this.voices.find(voice => voice.id === this.elements['voice-select'].value);
+    }
+
+    setVoiceMessage(key, error = false) {
+        this.voiceMessageKey = key;
+        this.voiceMessageError = error;
+        this.updateVoiceMessage();
+    }
+
+    updateVoiceMessage() {
+        const element = this.elements['voice-message'];
+        let key = this.voiceMessageKey;
+        if (!key) {
+            const voice = this.selectedVoice();
+            if (this.macVoices === undefined) key = 'loadingVoices';
+            else if (!voice) key = 'missingVoice';
+            else if (voice.source === 'mac') key = 'macVoiceNote';
+            else key = voice.local ? 'localVoiceNote' : 'browserVoiceNote';
+        }
+        element.textContent = this.t(key);
+        element.classList.toggle('error', Boolean(this.voiceMessageKey) && this.voiceMessageError);
+    }
+
+    async speak(text) {
+        const voice = this.selectedVoice();
+        if (!voice || !text.trim()) return;
+        this.stopSpeech();
+        if (text.length > MAX_SPEECH_CHARACTERS) {
+            this.setVoiceMessage('speechTooLong', true); // the draft itself is kept
+            return;
+        }
+        const request = this.speechRequest;
+        this.setVoiceMessage('speaking');
+        try {
+            if (voice.source === 'mac') await this.playMacSpeech(text, voice, request);
+            else this.playBrowserSpeech(text, voice, request);
+        } catch (error) {
+            this.failSpeech(request, speechErrorKey(error));
+        }
+    }
+
+    async playMacSpeech(text, voice, request) {
+        this.speechDownload = new AbortController();
+        const response = await fetch('/api/speech', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text, voice: voice.name }),
+            signal: this.speechDownload.signal,
+        });
+        if (!response.ok) {
+            throw Object.assign(new Error(`speech request failed: ${response.status}`), { status: response.status });
+        }
+        const audioData = await response.blob();
+        if (request !== this.speechRequest) return; // superseded while the audio was prepared
+        const audio = new Audio(URL.createObjectURL(audioData));
+        this.audio = audio;
+        audio.onended = () => this.finishSpeech(request);
+        audio.onerror = () => this.failSpeech(request, 'speechError');
+        await audio.play(); // rejects with NotAllowedError if the browser blocks playback
+    }
+
+    playBrowserSpeech(text, voice, request) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.voice = voice.browserVoice;
+        utterance.lang = voice.browserVoice.lang;
+        utterance.rate = 0.9;
+        utterance.onend = () => this.finishSpeech(request);
+        utterance.onerror = event => {
+            // A cancel/interruption is not a failure: end quietly. Stale requests are ignored
+            // inside finishSpeech/failSpeech.
+            if (isExpectedSpeechInterruption(event.error)) this.finishSpeech(request);
+            else this.failSpeech(request, speechErrorKey(event.error));
+        };
+        // Keep a reference: Chrome can drop an unreferenced utterance before it finishes.
+        this.utterance = utterance;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    finishSpeech(request) {
+        if (request !== this.speechRequest) return;
+        this.releaseAudio();
+        this.utterance = null;
+        this.voiceMessageKey = null;
+        this.updateVoiceMessage();
+    }
+
+    failSpeech(request, key) {
+        if (request !== this.speechRequest) return;
+        this.releaseAudio();
+        this.utterance = null;
+        this.setVoiceMessage(key, true);
+    }
+
+    stopSpeech() {
+        this.speechRequest += 1; // makes callbacks of the stopped request stale
+        this.speechDownload?.abort();
+        this.speechDownload = null;
+        this.releaseAudio();
+        this.utterance = null;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    releaseAudio() {
+        if (!this.audio) return;
+        this.audio.onended = null;
+        this.audio.onerror = null;
+        this.audio.pause();
+        URL.revokeObjectURL(this.audio.src);
+        this.audio = null;
+    }
+
+    // ----- Vocabulary -----------------------------------------------------------------
+
+    async loadVocabulary() {
+        try {
+            let data = window.ISHARAH_PREVIEW_DATA;
+            if (!data) {
+                const response = await fetch('/api/vocabulary');
+                if (!response.ok) throw new Error(`vocabulary request failed: ${response.status}`);
+                data = await response.json();
+            }
+            this.vocabulary = data.words;
+            this.vocabularyState = 'ready';
+        } catch {
+            this.vocabularyState = 'failed';
+        }
+        this.renderVocabulary();
+    }
+
+    renderVocabulary() {
+        const count = this.elements['vocabulary-count'];
+        const list = this.elements['vocabulary-list'];
+        list.replaceChildren();
+        if (this.vocabularyState !== 'ready') {
+            count.textContent = this.t(this.vocabularyState === 'loading' ? 'vocabularyLoading' : 'vocabularyUnavailable');
+            if (this.vocabularyState === 'failed') list.textContent = this.t('vocabularyFailed');
+            return;
+        }
+        count.textContent = `(${this.vocabulary.length})`;
+        // Search and show only the active language's labels.
+        const search = this.elements['word-search'].value.trim().toLocaleLowerCase();
+        const matches = this.vocabulary.filter(word => word[this.language].toLocaleLowerCase().includes(search));
+        for (const word of matches) {
+            const card = document.createElement('div');
+            card.className = 'word-card';
+            card.lang = this.language;
+            card.dir = this.language === 'ar' ? 'rtl' : 'ltr';
+            card.textContent = word[this.language];
+            list.append(card);
+        }
+        if (!matches.length) list.textContent = this.t('noMatches');
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    window.isharah = new IsharahApp();
+});
+</script>
+</head>
+<body>
+<div class="app-shell">
+
+    <!-- Header: brand, the single language selector, private workspace badge -->
+    <header class="topbar">
+        <a class="brand" href="#" data-i18n-aria-label="home" aria-label="إشارة — الرئيسية">
+            <span style="width:44px;height:44px;display:block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="15" fill="#245a4b"/><g fill="none" stroke="#f9f6ed" stroke-width="3.2" stroke-linecap="round"><path d="M15 29V18m6 16V12m6 23V16m6 14V21"/></g><circle cx="34" cy="13" r="3" fill="#d9b35c"/></svg></span>
+            <div>
+                <strong><span data-i18n="brand">إشارة</span><span class="brand-en" data-i18n="brandSecondary">ISHARAH</span></strong>
+                <small data-i18n="tagline">من الحركة إلى الكلمة</small>
+            </div>
+        </a>
+        <div class="header-tools">
+            <label class="language-control">
+                <span data-i18n="interfaceLanguage">لغة الواجهة</span>
+                <select id="ui-language" aria-label="لغة الواجهة" data-i18n-aria-label="interfaceLanguage">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                </select>
+            </label>
+            <div class="workspace">
+                <span class="status-dot"></span>
+                <span data-i18n="workspace">مساحة محمد الخاصة</span>
+                <span class="private-badge">PRIVATE</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div>
+                <p class="eyebrow" data-i18n="eyebrow">لغة تُرى. وكلمات تُسمع.</p>
+                <h1><span data-i18n="headline">لكل إشارة</span> <em data-i18n="headlineAccent">صوت.</em></h1>
+                <p class="lead" data-i18n="lead">تعرّف على لغة الإشارة العربية، واختر عرض الكلمات ونطقها بالعربية أو الإنجليزية.</p>
+            </div>
+            <div class="edition">
+                <span>01</span>
+                <small><span data-i18n="edition">نسخة شخصية</span><br><span data-i18n="isolated">تعرّف على كلمات منفردة</span></small>
+            </div>
+        </section>
+
+        <div class="language-note">
+            <strong data-i18n="inputLanguage">الإدخال دائمًا: لغة الإشارة العربية</strong>
+            <span data-i18n="languageHint">لغة الواجهة هي نفسها لغة النص والصوت. لكل لغة نصها الخاص، ولا يُحذف شيء عند التبديل.</span>
+        </div>
+
+        <div class="workspace-grid">
+
+            <!-- Camera: preview shows exactly the square sent for recognition -->
+            <section class="camera-panel" aria-labelledby="camera-title">
+                <div class="panel-heading">
+                    <h2 id="camera-title" data-i18n="cameraTitle">مساحة الإشارة</h2>
+                    <span id="connection-status" class="pill" role="status">الكاميرا متوقفة</span>
+                </div>
+                <div class="camera-stage">
+                    <video id="webcam" autoplay playsinline muted data-i18n-aria-label="webcamLabel" aria-label="عرض الكاميرا"></video>
+                    <canvas id="process-canvas" hidden></canvas>
+                    <div id="camera-placeholder" class="camera-placeholder">
+                        <div class="hand-symbol" aria-hidden="true">✋</div>
+                        <h3 data-i18n="cameraPrompt">ابدأ بإشارة واحدة</h3>
+                        <p data-i18n="cameraGuide">اجعل الوجه واليدين ظاهرين، واستخدم إضاءة واضحة وخلفية بسيطة.</p>
+                        <span data-i18n="cameraChoice">الكاميرا تعمل فقط عند اختيارك</span>
+                    </div>
+                    <div id="live-indicator" class="live-indicator" hidden><i></i><span data-i18n="cameraLive">الكاميرا تعمل</span></div>
+                    <div class="frame-corner corner-one"></div>
+                    <div class="frame-corner corner-two"></div>
+                </div>
+                <div class="camera-controls">
+                    <button id="btn-start" class="button primary" disabled><span data-i18n="start">تشغيل الكاميرا</span><span aria-hidden="true">↗</span></button>
+                    <button id="btn-stop" class="button secondary" disabled data-i18n="stop">إيقاف</button>
+                    <span class="control-hint" data-i18n="pauseHint">توقّف قليلًا بين كل إشارتين</span>
+                </div>
+                <div id="system-message" class="system-message" role="status">جارٍ التحقق من جاهزية النظام…</div>
+            </section>
+
+            <!-- Latest prediction and session history -->
+            <aside class="recognition-panel">
+                <section class="prediction-panel" aria-labelledby="prediction-title">
+                    <div class="panel-heading">
+                        <h2 id="prediction-title" data-i18n="predictionTitle">الكلمة المتوقعة</h2>
+                        <span class="mini-tag" data-i18n="liveResult">النتيجة المباشرة</span>
+                    </div>
+                    <div class="prediction-body" aria-live="polite">
+                        <span id="prediction-text-main">بانتظار الإشارة</span>
+                        <span id="prediction-text-secondary">جاهز للكلمة التالية</span>
+                    </div>
+                    <div class="confidence-label">
+                        <span data-i18n="confidence">ثقة النموذج</span>
+                        <strong id="confidence-val">—</strong>
+                    </div>
+                    <div class="confidence-track"><div id="confidence-bar"></div></div>
+                    <p class="fine-print" data-i18n="confidenceNote">ثقة النموذج ليست قياسًا لدقة النظام، وقد تكون التوقعات غير صحيحة.</p>
+                </section>
+                <section class="session-panel" aria-labelledby="session-title">
+                    <div class="panel-heading">
+                        <h2 id="session-title" data-i18n="sessionTitle">سجل الجلسة</h2>
+                        <span id="word-count" class="counter">الكلمات: 0</span>
+                    </div>
+                    <ol id="history-list" class="history-list">
+                        <li class="empty-state">الكلمات المتعرّف عليها ستظهر هنا.</li>
+                    </ol>
+                </section>
+            </aside>
+        </div>
+
+        <!-- Collected text (one draft per language), speech and export -->
+        <section class="text-panel" aria-labelledby="text-title">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow" data-i18n="textEyebrow">صوتك، بطريقتك</p>
+                    <h2 id="text-title" data-i18n="textTitle">النص المجمّع</h2>
+                </div>
+                <label class="toggle"><input type="checkbox" id="auto-speak"><span data-i18n="autoSpeak">نطق الكلمات تلقائيًا</span></label>
+            </div>
+            <label class="sr-only" for="sentence-output" data-i18n="editableLabel">النص المجمّع — قابل للتعديل</label>
+            <textarea id="sentence-output" rows="3" data-i18n-placeholder="textPlaceholder" placeholder="الكلمات ستظهر هنا… ويمكنك تعديل النص قبل نطقه."></textarea>
+            <div class="text-controls">
+                <div class="button-group">
+                    <button id="btn-speak" class="button primary" disabled><span data-i18n="listen">استمع إلى النص</span><span aria-hidden="true">◖))</span></button>
+                    <button id="btn-export" class="button secondary" disabled><span data-i18n="save">حفظ النص</span><span aria-hidden="true">↓</span></button>
+                    <button id="btn-clear" class="text-button" disabled data-i18n="clear">مسح الجلسة</button>
+                </div>
+                <label class="voice-label" for="voice-select">
+                    <span data-i18n="voice">الصوت</span>
+                    <select id="voice-select" aria-label="اختيار الصوت" data-i18n-aria-label="voiceSelect">
+                        <option value="" data-i18n="loadingVoices">جارٍ البحث عن صوت…</option>
+                    </select>
+                </label>
+            </div>
+            <p id="voice-message" class="fine-print"></p>
+            <p class="translation-note" data-i18n="translationNote">في وضع English تظهر الكلمة الإنجليزية المقابلة لكل إشارة عربية، وليست ترجمة نحوية للجمل. النص المكتوب يدويًا لا يُترجم.</p>
+        </section>
+
+        <section class="guide-grid" data-i18n-aria-label="guideLabel" aria-label="إرشادات الاستخدام">
+            <article>
+                <span>01</span>
+                <h3 data-i18n="guide1Title">جهّز الكادر</h3>
+                <p data-i18n="guide1">أبقِ وجهك ويديك كاملتين داخل إطار الكاميرا.</p>
+            </article>
+            <article>
+                <span>02</span>
+                <h3 data-i18n="guide2Title">أدِّ كلمة واحدة</h3>
+                <p data-i18n="guide2">لغة الإشارة المدخلة عربية في كلا وضعي الإخراج.</p>
+            </article>
+            <article>
+                <span>03</span>
+                <h3 data-i18n="guide3Title">اختر ثم استمع</h3>
+                <p data-i18n="guide3">اختر العربية أو الإنجليزية من أعلى الصفحة، وراجع النص ثم استمع.</p>
+            </article>
+        </section>
+
+        <details class="vocabulary">
+            <summary><span data-i18n="vocabularyTitle">استعرض مفردات النموذج</span> <span id="vocabulary-count"></span></summary>
+            <label class="sr-only" for="word-search" data-i18n="searchLabel">البحث في المفردات</label>
+            <input id="word-search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن كلمة بالعربية أو الإنجليزية…">
+            <div id="vocabulary-list" class="vocabulary-list"></div>
+        </details>
+    </main>
+
+    <footer>
+        <div class="footer-brand"><span data-i18n="brand">إشارة</span> <span data-i18n="brandSecondary">ISHARAH</span></div>
+        <p data-i18n="footer">مساحة محمد الشخصية · نموذج تجريبي للتعرّف على الكلمات</p>
+        <span dir="ltr" lang="en">@mohammedalmohawis</span>
+    </footer>
+</div>
+</body>
+</html>
