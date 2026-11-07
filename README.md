@@ -1,12 +1,36 @@
-# إشارة | Isharah — Private Edition
+# إشارة | Isharah
 
-Private workspace: **Mohammed Almohawis** · GitHub: **@mohammedalmohawis**.
+Application development by **@mohammedalmohawis**.
 
-A private Arabic/English interface for camera-based recognition of isolated Arabic signs, editable Arabic or English text, and speech in the chosen language.
+A local computer-vision application that turns isolated Arabic signs into editable text and speech, with an Arabic/English interface.
 
-**Current setup (ASSET-02, 2026-11-04):** dependencies install with the launcher on an Intel Mac with Python 3.12. The four model assets are verified locally by SHA-256, with no automatic upstream download. A full local handoff includes the model files; a source-only copy requires an authorized model bundle or an explicitly configured HTTPS asset directory. At startup the server loads the ONNX checkpoint, runs it once, builds all three MediaPipe landmarkers, runs them once on a blank frame and closes them; it reports ready only if all of that succeeds. Recognition of real signing has **not** yet been confirmed on camera and no accuracy is claimed.
+[Arabic quick start](START-HERE-AR.md) · [Run locally](#start-on-macos) · [Code walkthrough](#developer-map) · [Component sources and licenses](docs/THIRD-PARTY-NOTICES.md)
+
+## Application development
+
+**@mohammedalmohawis** developed this edition's bilingual interaction, local speech integration, runtime checks, and session handling. The table below connects these contributions to their implementation.
+
+| Improvement in this edition | Implementation |
+| --- | --- |
+| One Arabic/English selector changes the interface, vocabulary labels, editable drafts, and speech voice together | [Page controller](static/live-signs.js), [session helpers](static/session-core.js), [translations](static/i18n.js) |
+| Local Arabic/English speech through macOS voices, with request limits and localized errors | [Speech API](src/api/speech.py), [API routes](src/api/main.py) |
+| Matching camera preview and inference crop, plus a guard against classifying windows with no detected hands | [Camera frames](static/live-signs.js), [recognition loop](src/api/live_processing.py) |
+| Runtime readiness checks and cleanup when recognition sessions are cancelled or fail to initialize | [Startup validation](src/api/main.py), [landmarker lifecycle](src/core/mediapipe_utils.py) |
+| Model-file integrity checks and controlled local asset setup | [Asset identities](src/core/assets.py), [setup script](scripts/download_assets.py) |
+| Regression coverage for interface behavior, session lifecycle, runtime contracts, asset setup, and speech | [Tests](tests/) |
+
+## Features
+
+- Camera input with a preview that matches the square analysed by the classifier.
+- One Arabic/English selector for the interface, recognized labels, editable drafts, and speech.
+- Independent drafts for both languages, searchable vocabulary, session history, and UTF-8 text export.
+- Speech through macOS voices, with browser voices available as a fallback.
+- Runtime readiness checks, model-file integrity verification, and localized failure messages.
+- Local operation with same-origin checks and bounded frame and speech queues.
 
 ## Start on macOS
+
+**Requirements:** Python 3.12 and the four files in the authorized model bundle. The repository contains source code and labels. See [Model assets](#model-assets) for the required classifier and landmarker files.
 
 1. Install **Python 3.12**.
 2. Open `Start-Isharah.command`. Alternatively, open Terminal in this folder and run `zsh Start-Isharah.command`.
@@ -42,38 +66,25 @@ Prefer the full local handoff, which includes the classifier under `models/` and
 
 Missing or corrupt files stop setup with an actionable message. Alternatively, set `ISHARAH_ASSET_BASE_URL` in the launching process environment to an **authorized HTTPS directory** containing the same `models/` and `landmarkers/` paths, then rerun setup. This is optional: no mirror has been created or selected, and `.env` alone does not configure this setup script. Do not put credentials, query tokens or fragments in the URL. Authenticated private GitHub raw links are not implemented; use the local bundle instead. Downloads keep TLS verification, a 32 MiB per-file limit, temporary-file cleanup, and hash verification before atomic replacement. A new model version needs separately reviewed hashes and contract compatibility.
 
-## What this edition changes
-
-- Arabic RTL / English LTR interface, Isharah branding, and Mohammed's private workspace identity.
-- One language selector: choosing English switches the interface, messages, text and speech voice to English; choosing العربية switches all of them back.
-- Arabic-sign vocabulary glosses are collected in both languages. Switching output restores the corresponding draft and keeps manual edits in each language.
-- Camera starts only on request and releases its tracks when stopped.
-- Editable collected text and UTF-8 text export.
-- Speech through the Mac's own voices via the local server (`/api/speech`), with localized, actionable errors; the browser's voices are only a fallback.
-- In-memory session history; no session persistence by default.
-- Searchable model vocabulary.
-- Same-origin WebSocket checks, bounded frame queue, and HTTPS-compatible socket URLs.
-- Clear readiness reporting; missing models never result in simulated recognition. Readiness requires the real ONNX checkpoint and all three MediaPipe landmarkers to start.
-- Camera preview matches the centered square sent for recognition.
-- Recognition is skipped when no hand was detected in the recent frames (the checkpoint otherwise outputs a confident word for an empty scene).
-- NumPy/ONNX inference path that does not require PyTorch. PyTorch remains an optional training dependency.
-- Fixed model SHA-256 integrity checks independent of the storage location.
-
 ## Language behavior
 
 The camera always recognizes **Arabic Sign Language**, including in the English interface. Choosing English uses the model vocabulary's English label for each recognized class, collects English text, and selects an English voice. This does not recognize English/American/British signing, translate arbitrary manual text, or produce grammatical sentence translations. Existing vocabulary glosses may be literal or imperfect and have not been independently reviewed.
 
 There is one language selector. It sets the interface, all messages, the visible text and the speech voice together. In English mode only English labels are shown; the Arabic word is not mixed in. Each recognized sign is added to both an Arabic and an English draft held in page memory, and typed edits stay in the draft where they were typed (they are never machine-translated). Switching language never deletes text; Clear session clears both drafts. Text export uses the active draft and includes its language in the filename.
 
-**Why speech goes through the local server.** Measured in UAT-02 on this Mac (macOS 26, Intel) in an isolated Chrome 156 window, not in the owner's own browser: Chrome lists the Arabic system voice *Majed*, but a six-word Arabic sentence "finished" in about 130 ms, whereas `say -v Majed` renders the same sentence as 3.8 s of audio. Majed reading English text in Chrome took as long as the default English voice (2441 ms vs 2488 ms), while other English voices differed (2850, 3482 ms). From these timings we *infer* that this Chrome substitutes the default English voice for Majed, which cannot pronounce Arabic; we did not observe the substitution directly, and other browser/macOS versions may behave differently. The app therefore asks its own localhost server to render speech with the macOS `say` command and plays the returned WAV audio. On a system without `say`, the page falls back to the browser's voices. Audible playback still needs a person to listen; machine checks only show that audio of the expected length played to the end.
+**Local speech.** The app asks its localhost server to render text with the macOS `say` command and plays the returned WAV audio. This path was added after local checks found that Chrome's listed Arabic voice did not reliably produce Arabic audio. On a system without `say`, the page uses the browser's voices. Check audible playback on the computer used for the presentation.
 
 ## Model and limitations
 
-The retained recognition engine uses MediaPipe landmarks and a Spatial-Temporal Transformer exported to ONNX, with 502 word classes corresponding to KArSL-502 labels. A sequence is represented by 50 frames of 184 landmarks × 4 values. Short sequences repeat their final frame, following the existing checkpoint's inference convention.
+The recognition engine integrates MediaPipe landmark extraction and a pretrained Spatial-Temporal Transformer exported to ONNX, with 502 classes corresponding to KArSL-502 labels. A sequence is represented by 50 frames of 184 landmarks × 4 values. Short sequences repeat their final frame, following the checkpoint's inference convention. Inference uses NumPy and ONNX Runtime. PyTorch is an optional training dependency.
+
+At startup the server verifies the asset hashes and exercises the classifier and all three landmarkers before reporting ready. During recognition, windows without detected hands are skipped because the checkpoint can assign high confidence to an empty scene.
 
 This is **isolated-word classification**, not continuous sentence translation. Combining detected words does not translate Arabic sign-language grammar. The confidence percentage is a model output, not measured real-world accuracy. Lighting, camera framing, signer differences, movement, and vocabulary coverage can change results.
 
-No new classifier was trained for this edition. The ONNX file in use was imported unchanged in RUN-01 (2026-11-03) and matches its pinned SHA-256. The developer's account of earlier training on another computer is recorded separately, as developer-reported and unverified, in `docs/TRAINING-NOTES.md`. The existing training and evaluation scripts are included as optional research tools and were not validated here. Training requires additional data, optional PyTorch dependencies, and the relevant dataset permissions.
+Real-sign recognition accuracy has not been established in this edition. Verify camera recognition and audible speech on the presentation computer before relying on a demonstration.
+
+The application runs the imported classifier with its published weights. Its source and integrity identity are documented in [third-party notices](docs/THIRD-PARTY-NOTICES.md). The [training notes](docs/TRAINING-NOTES.md) describe the available evidence, the developer's earlier training account, and the inputs required for a new run. Training and evaluation scripts require additional data and optional PyTorch dependencies.
 
 ## Privacy
 
@@ -102,7 +113,7 @@ How one recognized sign travels through the code (read top to bottom):
 
 All visible text lives in `static/i18n.js` (Arabic and English, same keys). Small pure helpers are in `static/session-core.js` and are unit-tested in `tests/*.test.js`; the page controller is tested against a minimal fake DOM (`tests/fake-dom.js`).
 
-**Model boundary.** Steps 5–6 use a pretrained Spatial-Temporal Transformer exported to ONNX and Google's MediaPipe models. This application does not train or modify them; it only prepares their input and interprets their output (training notes: `docs/TRAINING-NOTES.md`). Understanding *why* the model picks a class requires machine-learning background and the original training code under `src/modelling/` (not validated here).
+**Model boundary.** Steps 5–6 use the pretrained ONNX classifier and MediaPipe landmarkers described in [third-party notices](docs/THIRD-PARTY-NOTICES.md). The application prepares their input and interprets their output. The optional training implementation lives under `src/modelling/`; its execution requirements and evidence are covered in the [training notes](docs/TRAINING-NOTES.md).
 
 ## Development
 
@@ -117,4 +128,6 @@ python3.12 scripts/build_preview.py
 
 The supported runtime path is `Start-Isharah.command` (pip + `requirements-runtime.txt` in `.venv`); `make run` calls it. `pyproject.toml`/`uv.lock` carry the same runtime pins for the optional Docker image and research targets. Research `make` targets use a separate `.venv-research` uv environment, need the optional PyTorch extras, and were not validated (PyTorch 2.7 publishes no Intel macOS wheels).
 
-Reused project material is included under the direct permission reported by the recipient; see `PERMISSIONS.md`. Third-party libraries and datasets retain their own terms.
+## Sources and permissions
+
+Isharah builds on existing recognition components. Their sources are collected in [component sources and notices](docs/THIRD-PARTY-NOTICES.md). The private edition's permission basis and its verification limits are recorded in [LICENSE](LICENSE) and [PERMISSIONS.md](PERMISSIONS.md).

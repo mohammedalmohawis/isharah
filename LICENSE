@@ -2,6 +2,8 @@ Isharah — Private Personal Edition
 
 This package is prepared for the recipient's private personal use. No new public redistribution license is granted by this edition.
 
-Reused project material is included under the direct permission reported by the recipient, as recorded in PERMISSIONS.md. Third-party libraries, model assets, and datasets retain their own licenses and terms.
+The recipient reports direct permission from the original project's author to reuse, modify, rebrand, and maintain this private edition. This edition relies on that reported separate permission for the original author's own material. The permission record and its verification limits are described in PERMISSIONS.md. Component sources are described in docs/THIRD-PARTY-NOTICES.md.
+
+Third-party libraries, model assets, datasets, and separately attributed contributions retain their own licenses and terms. Permission for the original author's material does not grant rights to those components. No new public redistribution license is granted by this edition.
 
 This notice does not assert exclusive ownership of third-party material.
