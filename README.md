@@ -1,6 +1,6 @@
 # إشارة | Isharah
 
-Application development by **@mohammedalmohawis**.
+Application developed and maintained by **@mohammedalmohawis**.
 
 A local computer-vision application that turns isolated Arabic signs into editable text and speech, with an Arabic/English interface.
 
@@ -8,7 +8,7 @@ A local computer-vision application that turns isolated Arabic signs into editab
 
 ## Application development
 
-**@mohammedalmohawis** developed this edition's bilingual interaction, local speech integration, runtime checks, and session handling. The table below connects these contributions to their implementation.
+**@mohammedalmohawis** developed this edition's application integration, connecting live camera input to editable bilingual text and local speech. The work includes matching the camera preview to the inference crop, preserving separate language drafts, handling speech cancellation, validating runtime readiness, and closing recognition resources when sessions end. The table below connects these contributions to their implementation.
 
 | Improvement in this edition | Implementation |
 | --- | --- |
@@ -84,7 +84,7 @@ This is **isolated-word classification**, not continuous sentence translation. C
 
 Real-sign recognition accuracy has not been established in this edition. Verify camera recognition and audible speech on the presentation computer before relying on a demonstration.
 
-The application runs the imported classifier with its published weights. Its source and integrity identity are documented in [third-party notices](docs/THIRD-PARTY-NOTICES.md). The [training notes](docs/TRAINING-NOTES.md) describe the available evidence, the developer's earlier training account, and the inputs required for a new run. Training and evaluation scripts require additional data and optional PyTorch dependencies.
+The application runs the pretrained classifier documented in [component sources and notices](docs/THIRD-PARTY-NOTICES.md). The [training guide](docs/TRAINING-NOTES.md) describes the optional research tools and the inputs required for a new run.
 
 ## Privacy
 

@@ -6,7 +6,7 @@ Isharah's application development is described in the [README](../README.md#appl
 
 The STTransformer architecture, pretrained ONNX classifier, and portions of the processing and training implementation originate from an existing Word-level Arabic Sign Language project. This private edition relies on the recipient-reported direct permission for that author's own material described in [PERMISSIONS.md](../PERMISSIONS.md) and [LICENSE](../LICENSE).
 
-The application currently uses `models/STTransformer-30epochs-signs_502_s_4_6.pth.onnx`, imported from that project's pinned revision `da49b778226c43fc7b0dc791d1062f9195b4086c` on 2026-11-03. Its SHA-256 is `20d59d275983dd566bd520403441252ed1c4fded2d58bcddde58ccfa8d36d271`, matching the identity in [assets.py](../src/core/assets.py). The current edition uses those weights as imported. The [training notes](TRAINING-NOTES.md) record the evidence and the developer's account of an earlier training experiment.
+The application currently uses `models/STTransformer-30epochs-signs_502_s_4_6.pth.onnx`, imported from that project's pinned revision `da49b778226c43fc7b0dc791d1062f9195b4086c` on 2026-11-03. Its SHA-256 is `20d59d275983dd566bd520403441252ed1c4fded2d58bcddde58ccfa8d36d271`, matching the identity in [assets.py](../src/core/assets.py). The current edition uses those weights as imported. The [training guide](TRAINING-NOTES.md) describes the optional tools and their prerequisites.
 
 The recipient reports additional permission for the private edition in [PERMISSIONS.md](../PERMISSIONS.md). Distribution terms for the binary assets have not been independently established. The source repository excludes the classifier and landmarker binaries.
 
